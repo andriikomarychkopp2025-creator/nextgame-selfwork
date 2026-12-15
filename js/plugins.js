@@ -1,4 +1,4 @@
-/* NextGame — ЛР №10: ініціалізація JS-плагінів, підключених через CDN.
+/* NextGame — ЛР №10: ініціалізація JS-плагінів (ЛР10 — CDN, з ЛР12 — локальні копії в assets/vendor/).
    Swiper (слайдер), Fancybox (галерея), Typed.js (ефект друку: заголовок Hero і пошук у каталозі), AOS (анімація при скролі).
    Увесь код чекає на DOMContentLoaded, щоб розмітка вже була в DOM. */
 
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			disable: reduceMotion,
 		});
 	} else {
-		// Якщо CDN не завантажився, не лишаємо елементи прихованими
+		// Якщо бібліотека не завантажилась, не лишаємо елементи прихованими
 		document.querySelectorAll("[data-aos]").forEach((el) => el.removeAttribute("data-aos"));
 	}
 });
