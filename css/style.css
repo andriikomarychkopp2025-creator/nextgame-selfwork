@@ -253,6 +253,11 @@
 
 /* Мобільний: менший заголовок і опис. */
 @media (max-width: 768px) {
+	/* ЛР12: на телефоні фон hero займає ~400 px ширини, тож замість 1424×1100 віддаємо 800×618 (19 КіБ замість 54 КіБ) */
+	:root {
+		--hero-image: url("../assets/images/hero-bg-mobile.webp");
+	}
+
 	.hero__container {
 		padding-top: var(--spacing-lg);
 	}
@@ -295,7 +300,7 @@
 	--swiper-pagination-bullet-inactive-color: rgb(var(--ng-line));
 	--swiper-pagination-bullet-inactive-opacity: 1;
 	--swiper-pagination-bullet-size: 10px;
-	--swiper-pagination-bullet-horizontal-gap: 6px;
+	--swiper-pagination-bullet-horizontal-gap: 8px; /* ЛР12: між центрами крапок 26 px — вимога WCAG 2.5.8 «Розмір цілі» (≥ 24 px) */
 }
 
 /* Активна крапка — витягнута «пігулка» */

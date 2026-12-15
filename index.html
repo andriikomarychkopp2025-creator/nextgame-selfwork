@@ -19,8 +19,10 @@
 	<link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
 	<link rel="stylesheet" href="assets/vendor/aos/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
 	<!-- Власні стилі після плагінів, щоб перевизначати їх -->
-	<!-- ЛР12: фон hero — псевдоелемент у CSS, браузер знайшов би його пізно. Preload лише там, де фон видно (ширина > 600 px) -->
-	<link rel="preload" href="assets/images/hero-bg.webp" as="image" type="image/webp" media="(min-width: 601px)" fetchpriority="high">
+	<!-- ЛР12: фон hero — LCP-елемент, але це псевдоелемент у CSS, і браузер знайшов би його лише після style.css.
+	     Preload з fetchpriority="high" починає завантаження одразу; media вибирає ту саму картинку, що й CSS. -->
+	<link rel="preload" href="assets/images/hero-bg-mobile.webp" as="image" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+	<link rel="preload" href="assets/images/hero-bg.webp" as="image" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 	<link rel="stylesheet" href="css/style.css">
 	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
 	<link rel="stylesheet" href="css/tailwind.css">
