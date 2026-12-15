@@ -27,6 +27,8 @@
 	<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- ЛР12 (a11y): посилання «до змісту» — перший елемент для Tab; видно лише у фокусі (WCAG 2.4.1) -->
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-bright">Перейти до основного змісту</a>
 	<!-- ===== Шапка ===== -->
 	<header class="border-b border-line bg-chrome">
 		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 px-6 py-3 lg:min-h-[88px] lg:flex-nowrap lg:py-4">
@@ -83,7 +85,7 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main class="w-full max-w-[1248px] flex-1 mx-auto px-6 pt-10 md:pt-14 pb-10 md:pb-16 flex flex-col gap-8">
+	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto px-6 pt-10 md:pt-14 pb-10 md:pb-16 flex flex-col gap-8">
 		<section class="flex flex-col items-start gap-4">
 			<nav aria-label="Шлях" class="text-[13px] leading-4 text-muted"><a href="quiz-1.html" class="text-muted hover:text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру</a> / Результати</nav>
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Точного збігу не знайшлося</h1>

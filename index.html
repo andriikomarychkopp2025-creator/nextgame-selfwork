@@ -49,6 +49,8 @@
 	</script>
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- ЛР12 (a11y): посилання «до змісту» — перший елемент для Tab; видно лише у фокусі (WCAG 2.4.1) -->
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-bright">Перейти до основного змісту</a>
 	<!-- ===== Шапка ===== -->
 	<header class="border-b border-line bg-chrome">
 		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 px-6 py-3 lg:min-h-[88px] lg:flex-nowrap lg:py-4">
@@ -106,7 +108,7 @@
 	</header>
 
 	<!-- ===== Головний екран ===== -->
-	<main class="flex flex-1 flex-col justify-center">
+	<main id="main" tabindex="-1" class="focus:outline-none flex flex-1 flex-col justify-center">
 		<!-- Декоративний фон hero-bg.webp підключено в CSS, бо він не несе змісту.
 		     ЛР12: перший екран (hero і слайдер) без AOS — анімація появи ховала LCP-елемент (opacity: 0)
 		     до запуску JS і затримувала відображення; AOS лишився для блоків нижче. -->
