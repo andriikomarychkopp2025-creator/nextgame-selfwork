@@ -7,6 +7,16 @@
 	<title>У що зіграти? Автоматичний підбір ігор — NextGame</title>
 	<meta name="description" content="Не знаєш, у що зіграти? Пройди квіз за 60 секунд та отримай ідеальну гру під свій час, бюджет і платформу. Спробуй безкоштовно на NextGame!">
 	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
+	<!-- ЛР12 (SEO): канонічна адреса й картка для соцмереж і месенджерів -->
+	<link rel="canonical" href="https://nextgame-lab12.vercel.app/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="NextGame">
+	<meta property="og:locale" content="uk_UA">
+	<meta property="og:title" content="У що зіграти? Автоматичний підбір ігор — NextGame">
+	<meta property="og:description" content="Не знаєш, у що зіграти? Пройди квіз за 60 секунд та отримай ідеальну гру під свій час, бюджет і платформу. Спробуй безкоштовно на NextGame!">
+	<meta property="og:url" content="https://nextgame-lab12.vercel.app/">
+	<meta property="og:image" content="https://nextgame-lab12.vercel.app/assets/images/og-image.jpg">
+	<meta name="twitter:card" content="summary_large_image">
 	<!-- ЛР12: шрифт Inter лежить на сайті (assets/fonts), preload — щоб браузер почав качати його одразу, не чекаючи CSS -->
 	<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,6 +36,17 @@
 	<link rel="stylesheet" href="css/style.css">
 	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
 	<link rel="stylesheet" href="css/tailwind.css">
+	<!-- ЛР12 (SEO): структуровані дані schema.org. type="application/ld+json" — це дані, а не скрипт, тож CSP їх не блокує -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"name": "NextGame",
+		"url": "https://nextgame-lab12.vercel.app/",
+		"inLanguage": "uk",
+		"description": "Не знаєш, у що зіграти? Пройди квіз за 60 секунд та отримай ідеальну гру під свій час, бюджет і платформу. Спробуй безкоштовно на NextGame!"
+	}
+	</script>
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
 	<!-- ===== Шапка ===== -->
