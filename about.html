@@ -145,6 +145,14 @@
 				<h2 class="text-2xl leading-[31px] font-semibold text-ink">Спробуй NextGame</h2>
 				<p class="text-base leading-6 text-muted">Підбери гру на сьогоднішній вечір або переглянь увесь каталог.</p>
 				<div class="flex flex-wrap gap-3"> <a href="quiz-1.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-primary border border-primary rounded text-sm leading-5 font-semibold text-white hover:bg-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру</a> <a href="catalog.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-transparent border border-line rounded text-sm leading-5 font-semibold text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Каталог ігор</a> </div>
+				<!-- ЛР12: QR-код з адресою сайту — відкрити NextGame на телефоні (малює js/qr.js) -->
+				<figure class="flex items-center gap-4">
+					<div data-qr-code role="img" aria-label="QR-код з адресою сайту NextGame" class="size-[120px] shrink-0 bg-white p-2"></div>
+					<figcaption class="flex flex-col gap-1 text-sm leading-5 text-muted">
+						<span>Наведи камеру телефона на код, щоб відкрити NextGame на мобільному.</span>
+						<span data-qr-url class="break-all font-semibold text-ink"></span>
+					</figcaption>
+				</figure>
 			</div>
 		</section>
 	</main>
@@ -184,5 +192,8 @@
 	</footer>
 
 	<script src="js/main.js"></script>
+	<!-- ЛР12: QR-код (бібліотека з assets/vendor/, SRI) -->
+	<script src="assets/vendor/qrcode/qrcode.min.js" integrity="sha384-oz8R/mLx1nIBhBSDW0DTmPD6OnWLg1IcZKvR2BMiQXTXvv2Ywx+fkodNrm00Co72" crossorigin="anonymous"></script>
+	<script src="js/qr.js"></script>
 </body>
 </html>

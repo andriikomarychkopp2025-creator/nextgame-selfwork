@@ -1,0 +1,2 @@
+qrcode-generator 1.4.4 — Copyright (c) 2009 Kazuhiko Arase, MIT License.
+Мініфіковано terser з npm-пакета qrcode-generator@1.4.4 (ЛР12).
