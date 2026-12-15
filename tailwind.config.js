@@ -1,4 +1,6 @@
-/* Дизайн-токени NextGame для Tailwind CSS (Play CDN).
+/* Дизайн-токени NextGame для Tailwind CSS.
+   ЛР12: замість Play CDN (компілятор у браузері, ~124 КіБ JS) стилі збирає Tailwind CLI:
+   npm run build:css → css/tailwind.css (лише класи, які справді є в HTML і JS).
    Імена кольорів стають класами: bg-surface, text-muted, border-line, bg-primary тощо.
    Самі значення лежать у CSS-змінних (css/style.css): у темній темі одні, у світлій — інші,
    тож перемикач теми міняє кольори всього сайту без зміни класів.
@@ -6,6 +8,8 @@
 const themeColor = (name) => `rgb(var(--ng-${name}) / <alpha-value>)`;
 
 const nextGameConfig = {
+	// Де шукати класи: усі сторінки і скрипти, що вставляють розмітку (catalog.js, ratings.js, widget.js)
+	content: ["./*.html", "./js/**/*.js"],
 	theme: {
 		extend: {
 			colors: {
@@ -43,7 +47,4 @@ const nextGameConfig = {
 	},
 };
 
-// У браузері налаштування читає Play CDN (глобальний об'єкт tailwind),
-// а розширення Tailwind CSS IntelliSense у VS Code — через module.exports.
-if (typeof tailwind !== "undefined") tailwind.config = nextGameConfig;
-if (typeof module !== "undefined") module.exports = nextGameConfig;
+module.exports = nextGameConfig;

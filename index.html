@@ -10,11 +10,8 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-	<!-- Tailwind CSS (Play CDN) + дизайн-токени NextGame -->
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
-	<script src="https://cdn.tailwindcss.com"></script>
-	<script src="js/tailwind.config.js"></script>
 	<!-- ЛР10: CSS плагінів через CDN (jsDelivr) — у <head>, щоб не було FOUC.
 	     ЛР11: точні версії + integrity (SRI): якщо файл на CDN підмінять, браузер його не виконає. -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
@@ -22,6 +19,8 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
 	<!-- Власні стилі після плагінів, щоб перевизначати їх -->
 	<link rel="stylesheet" href="css/style.css">
+	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
+	<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
 	<!-- ===== Шапка ===== -->

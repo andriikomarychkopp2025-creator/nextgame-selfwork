@@ -1,0 +1,5 @@
+/* Вхідний файл для Tailwind CLI (ЛР12). Результат — css/tailwind.css, його не редагуємо вручну:
+   npm run build:css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
