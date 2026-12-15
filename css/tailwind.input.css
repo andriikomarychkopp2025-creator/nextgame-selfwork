@@ -12,6 +12,12 @@
 @media (pointer: coarse) {
 	.min-h-11 {
 		min-height: 3rem;
+		min-width: 3rem; /* коротке посилання «Steam» у підвалі теж отримує 48 px завширшки */
+	}
+
+	/* Поля «Ціна від / до» у фільтрах каталогу (h-10 = 40 px) */
+	input.h-10 {
+		height: 3rem;
 	}
 
 	.size-11 {
