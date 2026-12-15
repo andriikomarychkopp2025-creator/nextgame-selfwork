@@ -150,7 +150,8 @@
 					<div data-qr-code role="img" aria-label="QR-код з адресою сайту NextGame" class="size-[120px] shrink-0 bg-white p-2"></div>
 					<figcaption class="flex flex-col gap-1 text-sm leading-5 text-muted">
 						<span>Наведи камеру телефона на код, щоб відкрити NextGame на мобільному.</span>
-						<span data-qr-url class="break-all font-semibold text-ink"></span>
+						<!-- Текстове посилання поруч із кодом: якщо камера не зчитає QR, адресу можна відкрити чи переписати -->
+						<a data-qr-url href="index.html" class="inline-flex min-h-11 items-center break-all font-semibold text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright"></a>
 					</figcaption>
 				</figure>
 			</div>

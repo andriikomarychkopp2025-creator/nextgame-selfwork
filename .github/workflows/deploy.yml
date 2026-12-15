@@ -9,7 +9,7 @@
 # Автодеплой Vercel із Git вимкнено у vercel.json ("git.deploymentEnabled": false),
 # тож сайт оновлює лише цей workflow — без подвійних деплоїв.
 
-name: CI/CD — Vercel
+name: CI/CD Production Deploy
 
 on:
   push:

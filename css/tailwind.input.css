@@ -3,3 +3,36 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== ЛР12: цілі для дотику ≥ 48×48 px на сенсорних екранах =====
+   Критерій методички ЛР12: кнопки й посилання на телефоні не менші за 48×48 px
+   (рекомендація Material Design; WCAG 2.5.8 вимагає щонайменше 24 px, 2.5.5 — 44 px).
+   На ПК з мишкою лишаються компактні 44 px з дизайну, а на сенсорному екрані (pointer: coarse)
+   ті самі класи дають 48 px. Блок стоїть після utilities, тому перекриває їх без !important. */
+@media (pointer: coarse) {
+	.min-h-11 {
+		min-height: 3rem;
+	}
+
+	.size-11 {
+		width: 3rem;
+		height: 3rem;
+	}
+
+	.h-11 {
+		height: 3rem;
+	}
+
+	/* Рядки фільтрів каталогу й перемикачі віджета: клікабельна вся мітка разом із чекбоксом */
+	label.min-h-6 {
+		min-height: 3rem;
+	}
+
+	/* Кроки квізу і «Шлях» над результатами — текстові посилання 16 px заввишки */
+	ol[aria-label="Кроки підбору"] a,
+	nav[aria-label="Шлях"] a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 3rem;
+	}
+}

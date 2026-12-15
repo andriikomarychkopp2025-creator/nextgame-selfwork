@@ -19,6 +19,10 @@
 	const svg = box.querySelector("svg");
 	if (svg) svg.setAttribute("aria-hidden", "true"); // для скрінрідера опис дає role="img" на контейнері
 
-	const label = document.querySelector("[data-qr-url]");
-	if (label) label.textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+	// Поруч із кодом — та сама адреса текстовим посиланням (якщо камера не зчитає QR)
+	const link = document.querySelector("[data-qr-url]");
+	if (link) {
+		link.href = url;
+		link.textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+	}
 })();
