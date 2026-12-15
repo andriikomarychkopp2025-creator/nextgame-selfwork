@@ -134,13 +134,15 @@
 				</div>
 
 				<div data-aos="fade-up" data-aos-delay="100">
-					<!-- Структура, яку вимагає Swiper: .swiper > .swiper-wrapper > .swiper-slide -->
+					<!-- Структура, яку вимагає Swiper: .swiper > .swiper-wrapper > .swiper-slide.
+					     ЛР12: обкладинки у WebP (у 2–3 рази легші за JPG). Перша — LCP-елемент на мобільному,
+					     тому без loading="lazy" і з fetchpriority="high"; решта вантажаться ліниво. -->
 					<div class="swiper popular-swiper">
 						<div class="swiper-wrapper">
 						<article class="swiper-slide">
 							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/god-of-war-ragnarok.jpg" data-fancybox="popular-games" data-caption="God of War Ragnarök — Екшн-пригода · ~26 год · 1 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/god-of-war-ragnarok.jpg" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+								<a href="assets/images/games/god-of-war-ragnarok.webp" data-fancybox="popular-games" data-caption="God of War Ragnarök — Екшн-пригода · ~26 год · 1 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/god-of-war-ragnarok.webp" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" fetchpriority="high" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
@@ -153,8 +155,8 @@
 						</article>
 						<article class="swiper-slide">
 							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/grand-theft-auto-5.jpg" data-fancybox="popular-games" data-caption="Grand Theft Auto V — Екшн у відкритому світі · ~31 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/grand-theft-auto-5.jpg" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+								<a href="assets/images/games/grand-theft-auto-5.webp" data-fancybox="popular-games" data-caption="Grand Theft Auto V — Екшн у відкритому світі · ~31 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/grand-theft-auto-5.webp" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
@@ -167,8 +169,8 @@
 						</article>
 						<article class="swiper-slide">
 							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/resident-evil-4-remake.jpg" data-fancybox="popular-games" data-caption="Resident Evil 4 — Хорор на виживання · ~16 год · 1 200 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/resident-evil-4-remake.jpg" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+								<a href="assets/images/games/resident-evil-4-remake.webp" data-fancybox="popular-games" data-caption="Resident Evil 4 — Хорор на виживання · ~16 год · 1 200 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/resident-evil-4-remake.webp" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
@@ -181,8 +183,8 @@
 						</article>
 						<article class="swiper-slide">
 							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/the-witcher-3-wild-hunt.jpg" data-fancybox="popular-games" data-caption="The Witcher 3: Wild Hunt — RPG · ~52 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+								<a href="assets/images/games/the-witcher-3-wild-hunt.webp" data-fancybox="popular-games" data-caption="The Witcher 3: Wild Hunt — RPG · ~52 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/the-witcher-3-wild-hunt.webp" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
@@ -195,8 +197,8 @@
 						</article>
 						<article class="swiper-slide">
 							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/dying-light-the-beast.jpg" data-fancybox="popular-games" data-caption="Dying Light: The Beast — Зомбі-екшн · ~19 год · 1 599 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/dying-light-the-beast.jpg" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+								<a href="assets/images/games/dying-light-the-beast.webp" data-fancybox="popular-games" data-caption="Dying Light: The Beast — Зомбі-екшн · ~19 год · 1 599 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/dying-light-the-beast.webp" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
@@ -209,8 +211,8 @@
 						</article>
 						<article class="swiper-slide">
 							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/need-for-speed-most-wanted.jpg" data-fancybox="popular-games" data-caption="Need for Speed: Most Wanted — Перегони · ~20 год · 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/need-for-speed-most-wanted.jpg" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+								<a href="assets/images/games/need-for-speed-most-wanted.webp" data-fancybox="popular-games" data-caption="Need for Speed: Most Wanted — Перегони · ~20 год · 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="assets/images/games/need-for-speed-most-wanted.webp" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
@@ -251,28 +253,28 @@
 								<svg class="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 								<svg class="pointer-events-none absolute right-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
 								<ul id="pt-game-list" data-pt="game-list" role="listbox" aria-label="Ігри" class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-72 overflow-y-auto border border-line bg-surface py-1 shadow-xl shadow-black/30">
-								<li role="option" data-value="witcher-3" data-title="The Witcher 3: Wild Hunt" data-hours="52" data-cover="assets/images/games/the-witcher-3-wild-hunt.jpg" data-aliases="the witcher 3 wild hunt відьмак дикий гін ведьмак witcher" aria-selected="true" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="witcher-3" data-title="The Witcher 3: Wild Hunt" data-hours="52" data-cover="assets/images/games/the-witcher-3-wild-hunt.webp" data-aliases="the witcher 3 wild hunt відьмак дикий гін ведьмак witcher" aria-selected="true" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/the-witcher-3-wild-hunt-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
 									<span class="flex-auto">The Witcher 3: Wild Hunt</span><span class="shrink-0 text-xs text-muted">~52 год</span>
 								</li>
-								<li role="option" data-value="gta-5" data-title="Grand Theft Auto V" data-hours="31" data-cover="assets/images/games/grand-theft-auto-5.jpg" data-aliases="grand theft auto v gta 5 gta v гта" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/grand-theft-auto-5.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="gta-5" data-title="Grand Theft Auto V" data-hours="31" data-cover="assets/images/games/grand-theft-auto-5.webp" data-aliases="grand theft auto v gta 5 gta v гта" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/grand-theft-auto-5-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
 									<span class="flex-auto">Grand Theft Auto V</span><span class="shrink-0 text-xs text-muted">~31 год</span>
 								</li>
-								<li role="option" data-value="god-of-war-ragnarok" data-title="God of War Ragnarök" data-hours="26" data-cover="assets/images/games/god-of-war-ragnarok.jpg" data-aliases="god of war ragnarok gow бог війни" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/god-of-war-ragnarok.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="god-of-war-ragnarok" data-title="God of War Ragnarök" data-hours="26" data-cover="assets/images/games/god-of-war-ragnarok.webp" data-aliases="god of war ragnarok gow бог війни" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/god-of-war-ragnarok-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
 									<span class="flex-auto">God of War Ragnarök</span><span class="shrink-0 text-xs text-muted">~26 год</span>
 								</li>
-								<li role="option" data-value="nfs-most-wanted" data-title="Need for Speed: Most Wanted" data-hours="20" data-cover="assets/images/games/need-for-speed-most-wanted.jpg" data-aliases="need for speed most wanted nfs mw" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/need-for-speed-most-wanted.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="nfs-most-wanted" data-title="Need for Speed: Most Wanted" data-hours="20" data-cover="assets/images/games/need-for-speed-most-wanted.webp" data-aliases="need for speed most wanted nfs mw" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/need-for-speed-most-wanted-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
 									<span class="flex-auto">Need for Speed: Most Wanted</span><span class="shrink-0 text-xs text-muted">~20 год</span>
 								</li>
-								<li role="option" data-value="dying-light-the-beast" data-title="Dying Light: The Beast" data-hours="19" data-cover="assets/images/games/dying-light-the-beast.jpg" data-aliases="dying light the beast dl даїнг лайт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/dying-light-the-beast.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="dying-light-the-beast" data-title="Dying Light: The Beast" data-hours="19" data-cover="assets/images/games/dying-light-the-beast.webp" data-aliases="dying light the beast dl даїнг лайт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/dying-light-the-beast-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
 									<span class="flex-auto">Dying Light: The Beast</span><span class="shrink-0 text-xs text-muted">~19 год</span>
 								</li>
-								<li role="option" data-value="resident-evil-4" data-title="Resident Evil 4" data-hours="16" data-cover="assets/images/games/resident-evil-4-remake.jpg" data-aliases="resident evil 4 re4 re 4 резидент" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/resident-evil-4-remake.jpg" alt="" width="46" height="22" loading="lazy" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="resident-evil-4" data-title="Resident Evil 4" data-hours="16" data-cover="assets/images/games/resident-evil-4-remake.webp" data-aliases="resident evil 4 re4 re 4 резидент" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/resident-evil-4-remake-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
 									<span class="flex-auto">Resident Evil 4</span><span class="shrink-0 text-xs text-muted">~16 год</span>
 								</li>
 								<li data-pt="game-empty" class="hidden px-3 py-2 text-sm leading-5 text-muted">Нічого не знайдено — обери «Інша гра» нижче</li>
@@ -332,7 +334,7 @@
 
 					<!-- Результат: оновлюється одразу при кожній зміні -->
 					<div data-pt="result" class="flex flex-col border border-line bg-surface">
-						<img data-pt="cover" src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="" width="460" height="215" class="aspect-[460/215] max-h-56 w-full border-b border-line object-cover">
+						<img data-pt="cover" src="assets/images/games/the-witcher-3-wild-hunt.webp" alt="" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] max-h-56 w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col gap-5 p-5 sm:p-6">
 							<!-- aria-live лише на підсумку: скрінрідер озвучує короткий результат, а не всю картку -->
 							<div aria-live="polite" aria-atomic="true">
