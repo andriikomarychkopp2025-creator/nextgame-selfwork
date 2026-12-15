@@ -1,0 +1,5 @@
+# ЛР12: сайт відкритий для індексації, карта сайту — нижче
+User-agent: *
+Allow: /
+
+Sitemap: https://nextgame-lab12.vercel.app/sitemap.xml

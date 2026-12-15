@@ -1,0 +1,104 @@
+# ЛР12: CI/CD для NextGame.
+# Кожен push і pull request у main → перевірка збірки (CI).
+# Push у main → продакшн-деплой на Vercel (CD) → Lighthouse по живому сайту.
+#
+# Секрети репозиторію (Settings → Secrets and variables → Actions → New repository secret):
+#   VERCEL_TOKEN      — токен з https://vercel.com/account/tokens
+#   VERCEL_ORG_ID     — Vercel ID акаунта (vercel.com/account → Settings → General)
+#   VERCEL_PROJECT_ID — Project ID (Project → Settings → General)
+# Автодеплой Vercel із Git вимкнено у vercel.json ("git.deploymentEnabled": false),
+# тож сайт оновлює лише цей workflow — без подвійних деплоїв.
+
+name: CI/CD Production Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:   # ручний запуск з вкладки Actions
+
+# Два деплої одночасно не запускаються: новіший чекає, поки завершиться попередній
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+# Vercel CLI сам читає ці змінні й розуміє, у який проєкт деплоїти
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  build:
+    name: Перевірка збірки
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Зібрати Tailwind CSS
+        run: npm run build:css
+
+      # Якщо хтось змінив класи в HTML, але не перезібрав css/tailwind.css, деплой зупиниться тут
+      - name: Перевірити, що css/tailwind.css актуальний
+        run: git diff --exit-code css/tailwind.css
+
+      - name: Перевірити, що vercel.json — коректний JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+
+  deploy:
+    name: Деплой на Vercel (production)
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Отримати налаштування проєкту з Vercel
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Зібрати сайт (vercel build)
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Деплой готової збірки
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### 🚀 Сайт оновлено: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  lighthouse:
+    name: Lighthouse по живому сайту
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Аудит Lighthouse (мобільний)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            ${{ needs.deploy.outputs.url }}/
+            ${{ needs.deploy.outputs.url }}/catalog.html
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true          # HTML-звіти — в Artifacts цього запуску
+          temporaryPublicStorage: true   # посилання на звіт — у логах кроку

@@ -7,17 +7,28 @@
 	<title>Про нас — NextGame</title>
 	<meta name="description" content="Навіщо існує NextGame і як ми підходимо до рекомендацій ігор.">
 	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-	<!-- Tailwind CSS (Play CDN) + дизайн-токени NextGame -->
+	<!-- ЛР12 (SEO): канонічна адреса й картка для соцмереж і месенджерів -->
+	<link rel="canonical" href="https://nextgame-lab12.vercel.app/about.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="NextGame">
+	<meta property="og:locale" content="uk_UA">
+	<meta property="og:title" content="Про нас — NextGame">
+	<meta property="og:description" content="Навіщо існує NextGame і як ми підходимо до рекомендацій ігор.">
+	<meta property="og:url" content="https://nextgame-lab12.vercel.app/about.html">
+	<meta property="og:image" content="https://nextgame-lab12.vercel.app/assets/images/og-image.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<!-- ЛР12: шрифт Inter лежить на сайті (assets/fonts), preload — щоб браузер почав качати його одразу, не чекаючи CSS -->
+	<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
-	<script src="https://cdn.tailwindcss.com"></script>
-	<script src="js/tailwind.config.js"></script>
 	<link rel="stylesheet" href="css/style.css">
+	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
+	<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- ЛР12 (a11y): посилання «до змісту» — перший елемент для Tab; видно лише у фокусі (WCAG 2.4.1) -->
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-bright">Перейти до основного змісту</a>
 	<!-- ===== Шапка ===== -->
 	<header class="border-b border-line bg-chrome">
 		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 px-6 py-3 lg:min-h-[88px] lg:flex-nowrap lg:py-4">
@@ -74,7 +85,7 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main class="w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-16">
+	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-16">
 		<section class="flex flex-col gap-4">
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Про нас</h1>
 			<p class="text-lg leading-[27px] text-muted">Навіщо існує NextGame і як ми підходимо до рекомендацій ігор.</p>
@@ -134,6 +145,15 @@
 				<h2 class="text-2xl leading-[31px] font-semibold text-ink">Спробуй NextGame</h2>
 				<p class="text-base leading-6 text-muted">Підбери гру на сьогоднішній вечір або переглянь увесь каталог.</p>
 				<div class="flex flex-wrap gap-3"> <a href="quiz-1.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-primary border border-primary rounded text-sm leading-5 font-semibold text-white hover:bg-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру</a> <a href="catalog.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-transparent border border-line rounded text-sm leading-5 font-semibold text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Каталог ігор</a> </div>
+				<!-- ЛР12: QR-код з адресою сайту — відкрити NextGame на телефоні (малює js/qr.js) -->
+				<figure class="flex items-center gap-4">
+					<div data-qr-code role="img" aria-label="QR-код з адресою сайту NextGame" class="size-[120px] shrink-0 bg-white p-2"></div>
+					<figcaption class="flex flex-col gap-1 text-sm leading-5 text-muted">
+						<span>Наведи камеру телефона на код, щоб відкрити NextGame на мобільному.</span>
+						<!-- Текстове посилання поруч із кодом: якщо камера не зчитає QR, адресу можна відкрити чи переписати -->
+						<a data-qr-url href="index.html" class="inline-flex min-h-11 items-center break-all font-semibold text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright"></a>
+					</figcaption>
+				</figure>
 			</div>
 		</section>
 	</main>
@@ -173,5 +193,8 @@
 	</footer>
 
 	<script src="js/main.js"></script>
+	<!-- ЛР12: QR-код (бібліотека з assets/vendor/, SRI) -->
+	<script src="assets/vendor/qrcode/qrcode.min.js" integrity="sha384-oz8R/mLx1nIBhBSDW0DTmPD6OnWLg1IcZKvR2BMiQXTXvv2Ywx+fkodNrm00Co72" crossorigin="anonymous"></script>
+	<script src="js/qr.js"></script>
 </body>
 </html>

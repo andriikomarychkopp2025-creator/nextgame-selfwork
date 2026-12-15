@@ -7,17 +7,28 @@
 	<title>Каталог ігор — NextGame</title>
 	<meta name="description" content="Каталог ігор з фільтрами: платформа, жанр, тривалість, бюджет і передплати.">
 	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-	<!-- Tailwind CSS (Play CDN) + дизайн-токени NextGame -->
+	<!-- ЛР12 (SEO): канонічна адреса й картка для соцмереж і месенджерів -->
+	<link rel="canonical" href="https://nextgame-lab12.vercel.app/catalog.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="NextGame">
+	<meta property="og:locale" content="uk_UA">
+	<meta property="og:title" content="Каталог ігор — NextGame">
+	<meta property="og:description" content="Каталог ігор з фільтрами: платформа, жанр, тривалість, бюджет і передплати.">
+	<meta property="og:url" content="https://nextgame-lab12.vercel.app/catalog.html">
+	<meta property="og:image" content="https://nextgame-lab12.vercel.app/assets/images/og-image.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<!-- ЛР12: шрифт Inter лежить на сайті (assets/fonts), preload — щоб браузер почав качати його одразу, не чекаючи CSS -->
+	<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
-	<script src="https://cdn.tailwindcss.com"></script>
-	<script src="js/tailwind.config.js"></script>
 	<link rel="stylesheet" href="css/style.css">
+	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
+	<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- ЛР12 (a11y): посилання «до змісту» — перший елемент для Tab; видно лише у фокусі (WCAG 2.4.1) -->
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-bright">Перейти до основного змісту</a>
 	<!-- ===== Шапка ===== -->
 	<header class="border-b border-line bg-chrome">
 		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 px-6 py-3 lg:min-h-[88px] lg:flex-nowrap lg:py-4">
@@ -74,7 +85,7 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main class="w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-8">
+	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-8">
 		<section class="flex flex-col gap-4">
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Каталог ігор</h1>
 			<p class="text-lg leading-[27px] text-muted">Шукай за назвою або звужуй вибір фільтрами: платформа, жанр, тривалість, бюджет і передплати.</p>
@@ -189,7 +200,7 @@
 				<p id="catalog-status" class="sr-only" aria-live="polite"></p>
 				<div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-6">
 					<article data-game="2322010" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/god-of-war-ragnarok.jpg" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+						<img src="assets/images/games/god-of-war-ragnarok.webp" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">God of War Ragnarök</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -202,7 +213,7 @@
 						</div>
 					</article>
 					<article data-game="1262560" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/need-for-speed-most-wanted.jpg" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+						<img src="assets/images/games/need-for-speed-most-wanted.webp" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Need for Speed: Most Wanted</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -215,7 +226,7 @@
 						</div>
 					</article>
 					<article data-game="3240220" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/grand-theft-auto-5.jpg" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+						<img src="assets/images/games/grand-theft-auto-5.webp" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Grand Theft Auto V</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -228,7 +239,7 @@
 						</div>
 					</article>
 					<article data-game="2050650" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/resident-evil-4-remake.jpg" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+						<img src="assets/images/games/resident-evil-4-remake.webp" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Resident Evil 4</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -241,7 +252,7 @@
 						</div>
 					</article>
 					<article data-game="3008130" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/dying-light-the-beast.jpg" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+						<img src="assets/images/games/dying-light-the-beast.webp" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Dying Light: The Beast</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -254,7 +265,7 @@
 						</div>
 					</article>
 					<article data-game="292030" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/the-witcher-3-wild-hunt.jpg" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+						<img src="assets/images/games/the-witcher-3-wild-hunt.webp" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">The Witcher 3: Wild Hunt</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -370,8 +381,8 @@
 	<script src="js/main.js"></script>
 	<!-- Пошук, фільтри й сортування каталогу -->
 	<script src="js/catalog.js"></script>
-	<!-- Typed.js через CDN: назви ігор «друкуються» в підказці поля пошуку -->
-	<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4" crossorigin="anonymous"></script>
+	<!-- Typed.js (ЛР12: з assets/vendor/): назви ігор «друкуються» в підказці поля пошуку -->
+	<script src="assets/vendor/typed/typed.umd.js" integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4" crossorigin="anonymous"></script>
 	<script src="js/plugins.js"></script>
 </body>
 </html>

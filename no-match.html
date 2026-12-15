@@ -7,17 +7,28 @@
 	<title>Точного збігу не знайшлося — NextGame</title>
 	<meta name="description" content="Підказка, яку відповідь змінити, і найближчі варіанти ігор.">
 	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-	<!-- Tailwind CSS (Play CDN) + дизайн-токени NextGame -->
+	<!-- ЛР12 (SEO): канонічна адреса й картка для соцмереж і месенджерів -->
+	<link rel="canonical" href="https://nextgame-lab12.vercel.app/no-match.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="NextGame">
+	<meta property="og:locale" content="uk_UA">
+	<meta property="og:title" content="Точного збігу не знайшлося — NextGame">
+	<meta property="og:description" content="Підказка, яку відповідь змінити, і найближчі варіанти ігор.">
+	<meta property="og:url" content="https://nextgame-lab12.vercel.app/no-match.html">
+	<meta property="og:image" content="https://nextgame-lab12.vercel.app/assets/images/og-image.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<!-- ЛР12: шрифт Inter лежить на сайті (assets/fonts), preload — щоб браузер почав качати його одразу, не чекаючи CSS -->
+	<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
-	<script src="https://cdn.tailwindcss.com"></script>
-	<script src="js/tailwind.config.js"></script>
 	<link rel="stylesheet" href="css/style.css">
+	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
+	<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans leading-[normal] text-ink antialiased">
+	<!-- ЛР12 (a11y): посилання «до змісту» — перший елемент для Tab; видно лише у фокусі (WCAG 2.4.1) -->
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-bright">Перейти до основного змісту</a>
 	<!-- ===== Шапка ===== -->
 	<header class="border-b border-line bg-chrome">
 		<div class="mx-auto flex w-full max-w-[1248px] flex-wrap items-center justify-between gap-x-8 px-6 py-3 lg:min-h-[88px] lg:flex-nowrap lg:py-4">
@@ -74,7 +85,7 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main class="w-full max-w-[1248px] flex-1 mx-auto px-6 pt-10 md:pt-14 pb-10 md:pb-16 flex flex-col gap-8">
+	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto px-6 pt-10 md:pt-14 pb-10 md:pb-16 flex flex-col gap-8">
 		<section class="flex flex-col items-start gap-4">
 			<nav aria-label="Шлях" class="text-[13px] leading-4 text-muted"><a href="quiz-1.html" class="text-muted hover:text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру</a> / Результати</nav>
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Точного збігу не знайшлося</h1>

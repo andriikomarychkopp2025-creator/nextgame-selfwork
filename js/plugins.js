@@ -1,4 +1,4 @@
-/* NextGame — ЛР №10: ініціалізація JS-плагінів, підключених через CDN.
+/* NextGame — ЛР №10: ініціалізація JS-плагінів (ЛР10 — CDN, з ЛР12 — локальні копії в assets/vendor/).
    Swiper (слайдер), Fancybox (галерея), Typed.js (ефект друку: заголовок Hero і пошук у каталозі), AOS (анімація при скролі).
    Увесь код чекає на DOMContentLoaded, щоб розмітка вже була в DOM. */
 
@@ -43,8 +43,25 @@ document.addEventListener("DOMContentLoaded", () => {
 	}
 
 	// ===== Fancybox: галерея обкладинок =====
-	// Усі посилання з data-fancybox="popular-games" — один альбом, між ними можна гортати
-	if (typeof Fancybox !== "undefined") {
+	// Усі посилання з data-fancybox="popular-games" — один альбом, між ними можна гортати.
+	// ЛР12: бібліотека (~43 КіБ JS + 6 КіБ CSS) потрібна лише тоді, коли відкривають обкладинку,
+	// тож вона більше не вантажиться разом зі сторінкою (Lighthouse: «невикористаний JavaScript»).
+	// Файли підтягуються, щойно курсор чи фокус опиняється на обкладинці, а перший клік чекає на них.
+	const galleryLinks = document.querySelectorAll('[data-fancybox="popular-games"]');
+	const FANCYBOX_FILES = {
+		css: {
+			href: "assets/vendor/fancybox/fancybox.css",
+			integrity: "sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb",
+		},
+		js: {
+			src: "assets/vendor/fancybox/fancybox.umd.js",
+			integrity: "sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18",
+		},
+	};
+	let fancyboxReady = false;
+	let fancyboxLoading = null;
+
+	const bindFancybox = () => {
 		Fancybox.bind('[data-fancybox="popular-games"]', {
 			Carousel: {
 				transition: "fade",          // ефект переходу між зображеннями
@@ -72,6 +89,48 @@ document.addEventListener("DOMContentLoaded", () => {
 				TOGGLE_SLIDESHOW: "Слайдшоу",
 				TOGGLE_1_TO_1: "Реальний розмір",
 			},
+		});
+	};
+
+	// Підключає CSS і JS Fancybox один раз (з тими самими хешами SRI, що були в ЛР11)
+	const loadFancybox = () => {
+		if (fancyboxLoading) return fancyboxLoading;
+		fancyboxLoading = new Promise((resolve, reject) => {
+			const link = document.createElement("link");
+			link.rel = "stylesheet";
+			link.href = FANCYBOX_FILES.css.href;
+			link.integrity = FANCYBOX_FILES.css.integrity;
+			link.crossOrigin = "anonymous";
+			document.head.appendChild(link);
+
+			const script = document.createElement("script");
+			script.src = FANCYBOX_FILES.js.src;
+			script.integrity = FANCYBOX_FILES.js.integrity;
+			script.crossOrigin = "anonymous";
+			script.onload = () => {
+				if (typeof Fancybox === "undefined") return reject(new Error("Fancybox не завантажився"));
+				bindFancybox();
+				fancyboxReady = true;
+				resolve();
+			};
+			script.onerror = () => reject(new Error("Fancybox не завантажився"));
+			document.body.appendChild(script);
+		});
+		return fancyboxLoading;
+	};
+
+	if (galleryLinks.length > 0) {
+		galleryLinks.forEach((galleryLink) => {
+			// Наведення або фокус — заздалегідь починаємо завантаження, щоб клік відкрив галерею без паузи
+			galleryLink.addEventListener("pointerenter", () => loadFancybox().catch(() => {}), { once: true });
+			galleryLink.addEventListener("focus", () => loadFancybox().catch(() => {}), { once: true });
+			galleryLink.addEventListener("click", (event) => {
+				if (fancyboxReady) return; // далі клік обробляє сам Fancybox
+				event.preventDefault();
+				loadFancybox()
+					.then(() => galleryLink.click()) // повторний клік уже відкриває галерею
+					.catch(() => { window.location.href = galleryLink.href; }); // запасний варіант: просто відкрити картинку
+			});
 		});
 	}
 
@@ -137,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			disable: reduceMotion,
 		});
 	} else {
-		// Якщо CDN не завантажився, не лишаємо елементи прихованими
+		// Якщо бібліотека не завантажилась, не лишаємо елементи прихованими
 		document.querySelectorAll("[data-aos]").forEach((el) => el.removeAttribute("data-aos"));
 	}
 });
