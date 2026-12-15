@@ -49,7 +49,7 @@
 	--ng-brand-soft: 150 128 255; /* #9680FF */
 	--ng-accent: 0 205 184;       /* #00CDB8 */
 	--ng-accent-bright: 0 229 195; /* #00E5C3 */
-	--ng-danger: 255 59 131;      /* #FF3B83 */
+	--ng-danger: 255 85 146;      /* #FF5592 — ЛР12: було #FF3B83, контраст на bg-raised 4,26 < 4,5 (WCAG AA); тепер 4,78 */
 	--ng-warning: 255 184 0;      /* #FFB800 */
 }
 
@@ -72,7 +72,7 @@
 	--ng-brand-soft: 88 56 212;   /* #5838D4 */
 	--ng-accent: 0 137 123;       /* #00897B */
 	--ng-accent-bright: 0 121 107; /* #00796B */
-	--ng-danger: 206 24 92;       /* #CE185C */
+	--ng-danger: 196 21 88;       /* #C41558 — ЛР12: було #CE185C, на bg-raised 4,49 < 4,5; тепер 4,88 */
 	--ng-warning: 176 122 0;      /* #B07A00 */
 }
 
