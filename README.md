@@ -2,7 +2,26 @@
 
 Лендинг сервісу автоматичного підбору відеоігор: користувач проходить короткий квіз і отримує гру під свій час, бюджет і платформу.
 
-Проєкт виконано в межах лабораторних робіт №7–11 з дисципліни «Технології веб-розробки та дизайну».
+Проєкт виконано в межах лабораторних робіт №7–12 з дисципліни «Технології веб-розробки та дизайну».
+
+## ЛР №12: аудит, оптимізація і CI/CD
+
+Сайт: https://nextgame-lab12.vercel.app · гілка оптимізації: `performance-audit` · подробиці: `docs/LR12-audit.md`.
+
+| Lighthouse (мобільний) | До (ЛР11, PageSpeed Insights) | Після (Lighthouse 13.8.0) |
+|---|---|---|
+| Performance | 81 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+- **Продуктивність:** Tailwind CLI замість Play CDN (`npm run build:css` → `css/tailwind.css`), шрифт Inter і бібліотеки — з `assets/` (SRI збережено), Fancybox підвантажується на першу взаємодію, обкладинки у WebP, preload фону hero, без AOS на першому екрані.
+- **Доступність:** посилання «Перейти до основного змісту», контраст ≥ 4,5:1, цілі для дотику 48×48 px на сенсорних екранах.
+- **SEO і безпека:** canonical, Open Graph, `robots.txt`, `sitemap.xml`, JSON-LD; CSP, X-Frame-Options, COOP та інші заголовки й кешування — у `vercel.json`.
+- **CI/CD:** `.github/workflows/deploy.yml` — перевірка збірки на кожен push/PR, деплой на Vercel з `main`, Lighthouse CI по живому сайту. Секрети: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+- **QR-код** з адресою сайту — на сторінці «Про нас» (`js/qr.js`, бібліотека qrcode-generator).
+
+Розробка: `npm install`, потім `npm run watch:css` під час зміни класів у HTML.
 
 ## ЛР №11: віджет «Коли я пройду гру?»
 
