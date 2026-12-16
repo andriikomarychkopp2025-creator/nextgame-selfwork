@@ -107,4 +107,12 @@
 
 	observe(document);
 	bindTilt(document);
+
+	// Для карток, які з'являються пізніше (js/quiz.js малює їх після завантаження data/data.json)
+	window.NextGameMotion = {
+		refresh(scope) {
+			observe(scope);
+			bindTilt(scope);
+		},
+	};
 })();

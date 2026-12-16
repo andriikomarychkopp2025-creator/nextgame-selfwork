@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nextgame-lab12.vercel.app/sitemap.xml
+Sitemap: https://nextgame-selfwork.vercel.app/sitemap.xml

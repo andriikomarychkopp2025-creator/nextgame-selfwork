@@ -1,80 +1,87 @@
-# NextGame
+# NextGame — сервіс підбору відеоігор
 
-Лендинг сервісу автоматичного підбору відеоігор: користувач проходить короткий квіз і отримує гру під свій час, бюджет і платформу.
+**NextGame** допомагає швидко вирішити, у що зіграти сьогодні ввечері. Користувач проходить квіз із 6 кроків: кількість гравців, жанр, вільний час, поріг входження, платформа й бюджет. Сайт рахує **Match %** для кожної гри з бази й показує три найкращі збіги з поясненням «чому саме ця гра». Якщо збігів немає, підказує, яку одну відповідь варто змінити.
 
-Проєкт виконано в межах лабораторних робіт №7–12 з дисципліни «Технології веб-розробки та дизайну».
+Самостійна робота з дисципліни «Технології веб-розробки та дизайну» (НУ «Львівська політехніка», група ПП-26). Сайт створено поступово в ЛР №1–12, а в самостійній його доведено до фінального релізу.
 
-## ЛР №12: аудит, оптимізація і CI/CD
+- **Сайт:** https://nextgame-selfwork.vercel.app
+- **Репозиторій:** https://github.com/andriikomarychkopp2025-creator/nextgame-selfwork
 
-Сайт: https://nextgame-lab12.vercel.app · гілка оптимізації: `performance-audit` · подробиці: `docs/LR12-audit.md`.
+## Можливості
 
-| Lighthouse (мобільний) | До (ЛР11, PageSpeed Insights) | Після (Lighthouse 13.8.0) |
+| Що | Де | Як працює |
 |---|---|---|
-| Performance | 81 | 100 |
-| Accessibility | 100 | 100 |
-| Best Practices | 100 | 100 |
-| SEO | 100 | 100 |
+| Квіз і Match % | `quiz-1…6.html`, `results.html`, `no-match.html`, `js/quiz.js` | жорсткі умови (гравці, платформа, кросплей, бюджет) + бали за жанр, тривалість, поріг входження й відгуки Steam |
+| Каталог із 43 ігор | `catalog.html`, `js/catalog.js` | пошук без урахування регістру й діакритики, 9 груп фільтрів, сортування, сторінки по 12 |
+| Вікно «Детальніше» | `js/main.js` | трейлер YouTube, оцінки Steam / Epic / PlayStation Store, кнопки магазинів |
+| Калькулятор «Коли я пройду гру?» | `index.html`, `js/widget.js` | 5 параметрів → тривалість проходження й дата фіналу |
+| Форма зворотного зв'язку | `contact.html`, `js/contact.js` | RegEx для імені, email і телефону, маска `+380 (XX) XXX-XX-XX`, стани полів, модальне вікно |
+| Світла й темна тема | `js/theme.js`, `js/main.js` | клас `.dark` на `<html>` (Tailwind `darkMode: "class"`, варіанти `dark:`), вибір зберігається в `localStorage` |
+| Бібліотеки | `js/plugins.js` | Swiper (слайдер), Fancybox (галерея), Typed.js (ефект друку), AOS (поява блоків), qrcode-generator (QR-код) |
+| Аналітика | `js/analytics.js` | Vercel Web Analytics, лише на `*.vercel.app` |
 
-- **Продуктивність:** Tailwind CLI замість Play CDN (`npm run build:css` → `css/tailwind.css`), шрифт Inter і бібліотеки — з `assets/` (SRI збережено), Fancybox підвантажується на першу взаємодію, обкладинки у WebP, preload фону hero, без AOS на першому екрані.
-- **Доступність:** посилання «Перейти до основного змісту», контраст ≥ 4,5:1, цілі для дотику 48×48 px на сенсорних екранах.
-- **SEO і безпека:** canonical, Open Graph, `robots.txt`, `sitemap.xml`, JSON-LD; CSP, X-Frame-Options, COOP та інші заголовки й кешування — у `vercel.json`.
-- **CI/CD:** `.github/workflows/deploy.yml` — перевірка збірки на кожен push/PR, деплой на Vercel з `main`, Lighthouse CI по живому сайту. Секрети: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
-- **QR-код** з адресою сайту — на сторінці «Про нас» (`js/qr.js`, бібліотека qrcode-generator).
+## Дані: `data/data.json`
 
-Розробка: `npm install`, потім `npm run watch:css` під час зміни класів у HTML.
+Уся база ігор (ціни, платформи, жанри, тривалість, оцінки магазинів, трейлери) лежить в одному файлі `data/data.json`. Сторінки отримують її через `fetch` з `async/await` (`js/data.js`). Файл качається один раз на сторінку, а помилку мережі чи пошкоджений JSON сайт показує зрозумілим повідомленням.
 
-## ЛР №11: віджет «Коли я пройду гру?»
+Під час збирання `scripts/build-catalog.js` генерує з того самого файлу HTML карток каталогу, слайдер і список калькулятора. Тож картки видно й без JavaScript, а пошуковики їх індексують.
 
-На головній сторінці під слайдером «Популярні ігри» — калькулятор на чистому JavaScript (`js/widget.js`):
-гра, години на день, дні на тиждень, «на 100%» і вже зіграні години → скільки триватиме проходження і дата фіналу.
-Результат оновлюється одразу, без кнопки. Гру можна знайти пошуком за назвою чи скороченням (gta 5, відьмак, ragnarok).
+## Структура
 
-- Захист від помилок на трьох рівнях: HTML5-обмеження, JS-валідація (порожнє поле, не число, діапазон), виведення лише через `textContent`.
-- Помилкові поля підсвічуються класами Tailwind (`border-danger`, `ring-danger/30`), під полем — зрозумілий текст замість NaN чи Infinity.
-- Код ізольовано в IIFE без глобальних змінних: кілька копій віджета працюють на одній сторінці незалежно.
-- Бізнес-правила, ТЗ, QA-план і QA Log — у `docs/LR11-QA.md`.
+```
+NextGame-selfwork/
+├── index.html, how-it-works.html, catalog.html, about.html, contact.html
+├── quiz-1.html … quiz-6.html, results.html, no-match.html
+├── data/data.json            — база 43 ігор
+├── js/                       — data, main, catalog, quiz, widget, contact, plugins, motion, theme, qr, analytics
+├── css/                      — style.css (токени й теми), tailwind.input.css → tailwind.css (збірка)
+├── assets/                   — логотип, іконки й hero (ШІ-генерація, ЛР №3), шрифт Inter, бібліотеки
+├── scripts/build-catalog.js  — генерація карток з data.json
+├── .github/workflows/deploy.yml — CI/CD
+├── vercel.json               — CSP та інші заголовки безпеки, кешування
+└── tailwind.config.js, package.json, lighthouserc.json, robots.txt, sitemap.xml
+```
 
-## ЛР №10: JS-бібліотеки через CDN
+## Запуск локально
 
-На головній сторінці (`index.html`) додано:
+```bash
+npm install
+npm run build:site   # data.json → картки каталогу, потім Tailwind CSS
+npm run watch:css    # під час зміни класів
+```
 
-- **Swiper.js v11** — слайдер «Популярні ігри»: 6 слайдів, нескінченна прокрутка, автоплей з паузою при наведенні, стрілки, клікабельна пагінація, брейкпоінти 1 / 2 / 3 слайди.
-- **Fancybox v5** — галерея обкладинок: альбом `data-fancybox="popular-games"`, підписи `data-caption`, перехід fade і зум.
-- **Typed.js** — ефект друку в заголовку Hero, а також назви ігор у підказці пошуку каталогу (`catalog.html`).
-- **AOS.js** — анімація появи блоків при прокручуванні.
+Сторінки відкриваються через Live Server у VS Code. Через `file://` браузер не дасть `fetch` прочитати `data/data.json`.
 
-CSS плагінів підключено в `<head>`, JS — перед `</body>`. Ініціалізація — у `js/plugins.js`, обгорнута в `DOMContentLoaded`.
+## CI/CD
 
-## Сторінки
+`.github/workflows/deploy.yml` (GitHub Actions):
 
-- `index.html` — головна: CTA «Підібрати гру», слайдер 12 найпопулярніших ігор (за кількістю відгуків у Steam) і калькулятор «Коли я пройду гру?» з усіма іграми, що мають фінал
-- `how-it-works.html` — як працює підбір: лінія кроків, «воронка» відбору, таблиця порівняння
-- `catalog.html` — каталог ігор: пошук, фільтри, сортування, сторінки (`js/catalog.js`), трейлери та оцінки гравців у Steam, Epic Games Store і PlayStation Store
-- `about.html` — про проєкт: цитата-місія, NextGame у цифрах, принципи, карта, контакти
-- `quiz-1.html` … `quiz-6.html` — кроки квізу
-- `results.html`, `no-match.html` — результати підбору (`js/quiz.js`)
+1. **CI** на кожен push і pull request у `main`: `npm ci`, збирання й перевірка, що згенеровані файли закомічено.
+2. **CD** після push у `main`: Vercel CLI (`vercel pull` → `vercel build` → `vercel deploy --prebuilt --prod`).
+3. **Lighthouse CI** по живому сайту: головна, каталог, результати, контакти.
 
-## Дані й збирання
-
-Усі ігри лежать в одному файлі `js/games-data.js`. Команда `npm run build:site` генерує з нього картки каталогу, слайдер і список калькулятора на головній (`scripts/build-catalog.js`) і збирає Tailwind CSS. CI у GitHub Actions перевіряє, що згенеровані файли закомічено.
-
-## Анімації
-
-`js/motion.js` (без бібліотек): поява блоків при прокручуванні (`data-reveal`), лічильники (`data-count`), картки, що «спливають» і нахиляються під курсором (`.ng-lift`). Стилі — у кінці `css/style.css`. Якщо в системі ввімкнено «зменшити рух» (`prefers-reduced-motion`), анімації вимикаються.
-
-## Теми
-
-У шапці кожної сторінки є перемикач темної (основної) і світлої теми. Кольори задано CSS-змінними в `css/style.css`, Tailwind читає їх через `tailwind.config.js`; вибір зберігається в `localStorage` (`js/theme.js`, `js/main.js`).
+Секрети репозиторію: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Автодеплой Vercel із Git вимкнено у `vercel.json`, тож сайт оновлює лише workflow.
 
 ## Стек
 
-HTML5, Tailwind CSS 3 (Tailwind CLI), власні стилі CSS, JavaScript (Vanilla JS), Swiper, Fancybox, Typed.js, AOS, qrcode-generator. CI/CD — GitHub Actions → Vercel, перевірка Lighthouse CI.
+HTML5, Tailwind CSS 3 (Tailwind CLI), JavaScript (Vanilla JS), Swiper 11, Fancybox 5, Typed.js 2, AOS 2, qrcode-generator, GitHub Actions, Vercel, Lighthouse CI. ШІ-інструменти: Grok, Gemini, NotebookLM, Leonardo AI, Kling AI, GitHub Copilot, Claude.
 
-## Live Demo
+## Історія проєкту
 
-- Vercel: https://nextgame-lab12.vercel.app
-- GitHub: https://github.com/andriikomarychkopp2025-creator/nextgame-lab12
+| ЛР | Що додано |
+|---|---|
+| 1–2 | аналіз ринку й аудиторії, SEO-стратегія (Grok, Claude, NotebookLM, Gemini) |
+| 3 | логотип, іконки й hero-зображення, згенеровані ШІ |
+| 4 | карта сайту, wireframe і UI Kit у Figma |
+| 5–6 | семантична верстка, потім Tailwind CSS, 12 сторінок, Netlify |
+| 7 | трейлери YouTube, карта Google Maps |
+| 8 | Git, GitHub, GitHub Pages, Netlify |
+| 9 | форма зворотного зв'язку з валідацією (окремий проєкт) |
+| 10 | Swiper, Fancybox, Typed.js, AOS; Vercel |
+| 11 | віджет «Коли я пройду гру?», QA-план |
+| 12 | аудит Lighthouse (81 → 100), GitHub Actions, CSP |
+| Самостійна | сторінка «Контакти» з формою і маскою телефону, `data.json` + `fetch`, тема через `dark:`, Vercel Analytics |
 
 ## Автор
 
-Андрій Комаричко
+Андрій Комаричко, група ПП-26

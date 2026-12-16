@@ -24,7 +24,7 @@ if (menuToggle && mainMenu) {
 }
 
 // ===== Перемикач теми: темна (основна) ↔ світла =====
-// Тему на <html> ставить js/theme.js у <head>; тут — кнопка в шапці та збереження вибору.
+// Тему на <html> (клас .dark) ставить js/theme.js у <head>; тут — кнопка в шапці та збереження вибору в localStorage.
 const themeToggle = document.querySelector("[data-theme-toggle]");
 
 if (themeToggle) {
@@ -33,8 +33,8 @@ if (themeToggle) {
 
 	const applyTheme = (theme) => {
 		const isLight = theme === "light";
-		if (isLight) document.documentElement.dataset.theme = "light";
-		else delete document.documentElement.dataset.theme;
+		// Клас .dark вмикає варіанти dark: у Tailwind і темну палітру CSS-змінних (css/style.css)
+		document.documentElement.classList.toggle("dark", !isLight);
 
 		// Текст кнопки описує дію: на яку тему перемкнеться сайт
 		const label = isLight ? "Темна тема" : "Світла тема";
@@ -44,10 +44,10 @@ if (themeToggle) {
 		if (themeMeta) themeMeta.content = isLight ? "#FFFFFF" : "#0E0C12";
 	};
 
-	applyTheme(document.documentElement.dataset.theme);
+	applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
 
 	themeToggle.addEventListener("click", () => {
-		const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+		const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
 		applyTheme(next);
 		try {
 			localStorage.setItem("nextgame-theme", next);
@@ -166,7 +166,7 @@ if (gameDialog) {
 	const ratingsDate = gameDialog.querySelector("[data-dialog-ratings-date]");
 	let lastOpener = null;
 
-	// ===== Оцінки гравців у трьох магазинах (дані — js/games-data.js) =====
+	// ===== Оцінки гравців у трьох магазинах (дані — data/data.json) =====
 	// Українські форми множини: 1 відгук, 2 відгуки, 5 відгуків
 	const plural = (n, [one, few, many]) => {
 		const mod10 = n % 10;
@@ -219,9 +219,18 @@ if (gameDialog) {
 		].join("");
 	};
 
-	// Вікно відкривається кнопкою «Детальніше» на картці; усі дані — з js/games-data.js за Steam App ID
-	const openGameDialog = (button) => {
-		const game = typeof NEXTGAME_GAME_BY_ID !== "undefined" ? NEXTGAME_GAME_BY_ID[button.dataset.steam] : null;
+	// Вікно відкривається кнопкою «Детальніше» на картці; усі дані — з data/data.json за Steam App ID
+	// (js/data.js завантажує файл один раз, тож тут await зазвичай миттєвий)
+	const openGameDialog = async (button) => {
+		if (typeof NextGameData === "undefined") return;
+		let game;
+		try {
+			const { byId } = await NextGameData.load();
+			game = byId[button.dataset.steam];
+		} catch (error) {
+			button.title = error.message; // база не завантажилась — вікно не відкриваємо, пояснюємо в підказці
+			return;
+		}
 		if (!game) return;
 		lastOpener = button;
 		dialogTitle.textContent = game.title;

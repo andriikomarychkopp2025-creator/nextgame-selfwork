@@ -1,7 +1,7 @@
 /* NextGame — ЛР12: QR-код з адресою сайту на сторінці «Про нас».
    Бібліотека qrcode-generator 1.4.4 (MIT, assets/vendor/qrcode/) малює код як SVG,
    тож він чіткий на будь-якому екрані й не потребує окремої картинки.
-   Адресу беремо з location.origin: на продакшні це https://nextgame-lab12.vercel.app,
+   Адресу беремо з location.origin: на продакшні це https://nextgame-selfwork.vercel.app,
    на прев'ю-деплої — адреса прев'ю, тож код завжди веде на ту версію, яку зараз відкрито. */
 (function () {
 	"use strict";

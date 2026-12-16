@@ -1,4 +1,4 @@
-/* NextGame — генерує розмітку з єдиної бази js/games-data.js:
+/* NextGame — генерує розмітку з єдиної бази data/data.json (той самий файл сайт завантажує через fetch):
    - картки каталогу в catalog.html;
    - слайдер «Популярні ігри» на головній (12 ігор з найбільшою кількістю відгуків у Steam);
    - список ігор калькулятора «Коли я пройду гру?» на головній (усі ігри, що мають фінал);
@@ -9,7 +9,8 @@
 
 const fs = require("fs");
 const path = require("path");
-const { NEXTGAME_GAMES, gameCover } = require("../js/games-data.js");
+const { games: NEXTGAME_GAMES } = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "data.json"), "utf8"));
+const gameCover = (game) => game.cover || `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.id}/header.jpg`;
 
 const ROOT = path.join(__dirname, "..");
 const CATALOG = path.join(ROOT, "catalog.html");
