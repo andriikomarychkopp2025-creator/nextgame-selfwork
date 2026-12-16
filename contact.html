@@ -91,7 +91,8 @@
 
 	<!-- ===== Основний вміст: сторінка «Контакти» (самостійна) =====
 	     Форма зворотного зв'язку перенесена з ЛР №9 (окремий проєкт feedback-form) у дизайн основного сайту.
-	     Валідація — js/contact.js: регулярні вирази, маска телефону, стани полів і модальне вікно. -->
+	     Валідація — js/contact.js: регулярні вирази, маска телефону, стани полів і модальне вікно.
+	     Надсилання — Formspree (листи приходять на пошту автора). -->
 	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-12">
 		<section class="flex flex-col gap-4">
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Контакти</h1>
@@ -139,7 +140,10 @@
 				<p id="form-note" class="mb-6 mt-2 text-sm leading-5 text-muted">Поля, позначені <span class="text-danger" aria-hidden="true">*</span><span class="sr-only">зірочкою</span>, обов'язкові.</p>
 
 				<!-- novalidate: стандартні підказки браузера вимкнено, поля перевіряє js/contact.js -->
-				<form id="feedback-form" action="#" method="post" novalidate aria-describedby="form-note" class="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
+				<form id="feedback-form" action="https://formspree.io/f/mbgykznl" method="post" novalidate aria-describedby="form-note" class="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
+					<!-- Службові поля Formspree: тема листа і «пастка» для спам-ботів (людина її не бачить і не заповнює) -->
+					<input type="hidden" name="_subject" value="NextGame: нове звернення з сайту">
+					<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
 					<div class="flex flex-col">
 						<label for="name" class="mb-2 text-sm font-semibold leading-5 text-ink">Ім'я <span class="text-danger" aria-hidden="true">*</span></label>
 						<input id="name" name="name" type="text" autocomplete="given-name" placeholder="Андрій" maxlength="50" required aria-invalid="false" aria-describedby="name-error" class="block min-h-12 w-full border border-line bg-raised px-4 py-3 text-base leading-6 text-ink placeholder:text-muted transition-colors duration-200 hover:border-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
@@ -161,10 +165,10 @@
 						<label for="topic" class="mb-2 text-sm font-semibold leading-5 text-ink">Тема <span class="font-normal text-muted">(необов'язково)</span></label>
 						<div class="relative">
 							<select id="topic" name="topic" class="block min-h-12 w-full border border-line bg-raised px-4 py-3 text-base leading-6 text-ink placeholder:text-muted transition-colors duration-200 hover:border-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer appearance-none pr-11">
-								<option value="question">Загальне питання</option>
-								<option value="add-game">Додати гру до каталогу</option>
-								<option value="bad-match">Неточний підбір у квізі</option>
-								<option value="partnership">Співпраця</option>
+								<option value="Загальне питання">Загальне питання</option>
+								<option value="Додати гру до каталогу">Додати гру до каталогу</option>
+								<option value="Неточний підбір у квізі">Неточний підбір у квізі</option>
+								<option value="Співпраця">Співпраця</option>
 							</select>
 							<svg class="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
 						</div>
@@ -180,7 +184,7 @@
 					</div>
 					<div class="md:col-span-2">
 						<label for="agreement" data-checkbox-box class="flex cursor-pointer items-start gap-3 border border-line bg-raised p-4 transition-colors duration-200 hover:border-brand-soft">
-							<input id="agreement" name="agreement" type="checkbox" required aria-invalid="false" aria-describedby="agreement-error" class="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
+							<input id="agreement" name="agreement" type="checkbox" value="так" required aria-invalid="false" aria-describedby="agreement-error" class="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-bright">
 							<span class="text-sm leading-5 text-ink">Я погоджуюся на обробку моїх персональних даних для відповіді на звернення <span class="text-danger" aria-hidden="true">*</span></span>
 						</label>
 						<p id="agreement-error" class="mt-1.5 min-h-5 text-sm leading-5 text-danger" aria-live="polite"></p>
@@ -204,9 +208,8 @@
 				<svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 			</div>
 			<h2 id="modal-title" class="text-xl font-bold leading-7">Дякуємо, <span id="modal-name"></span>!</h2>
-			<p id="modal-text" class="mt-3 text-base leading-6 text-muted">Усі поля заповнено правильно.</p>
-			<p class="mt-3 bg-raised px-4 py-3 text-sm leading-5 text-muted">Сайт статичний і не має сервера, тож відбулася лише <strong class="font-semibold text-ink">імітація надсилання</strong>: дані нікуди не передано й ніде не збережено.</p>
-			<button type="button" data-modal-close autofocus class="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-primary px-6 py-3 text-base font-semibold text-white transition duration-200 hover:bg-primary-dark active:scale-[0.98] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Зрозуміло</button>
+			<p id="modal-text" class="mt-3 text-base leading-6 text-muted">Повідомлення надіслано. Відповімо на вказаний email протягом двох робочих днів.</p>
+						<button type="button" data-modal-close autofocus class="mt-6 inline-flex min-h-12 w-full items-center justify-center bg-primary px-6 py-3 text-base font-semibold text-white transition duration-200 hover:bg-primary-dark active:scale-[0.98] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Зрозуміло</button>
 		</div>
 	</dialog>
 

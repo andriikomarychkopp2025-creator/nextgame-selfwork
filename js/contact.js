@@ -304,7 +304,7 @@
 	   ======================================================================== */
 
 	form.addEventListener("submit", (event) => {
-		// Сервера немає, тож сторінку не перезавантажуємо — усе робимо тут.
+		// Сторінку не перезавантажуємо: перевіряємо поля й надсилаємо через fetch.
 		event.preventDefault();
 
 		// Захист від швидкого повторного натискання «Надіслати».
@@ -328,25 +328,40 @@
 		}
 
 		formStatus.textContent = "";
-		simulateSending();
+		sendForm();
 	});
 
-	// Імітація надсилання: справжнього бекенду немає, тому лише чекаємо 0,8 с,
-	// очищаємо форму й показуємо модальне вікно.
-	function simulateSending() {
+	// Надсилання на Formspree: сервіс приймає форму і пересилає її листом на пошту автора сайту.
+	// Адреса — в action форми (contact.html), відповідь просимо у JSON, щоб лишитися на сторінці.
+	// Якщо мережа впала або сервіс відповів помилкою, введені дані НЕ стираємо і пояснюємо, що робити.
+	async function sendForm() {
 		isSubmitting = true;
 		submitButton.disabled = true;
 		submitButton.textContent = "Надсилаємо…";
 
 		const firstName = inputs.name.value.trim();
 
-		setTimeout(() => {
+		try {
+			const response = await fetch(form.action, {
+				method: "POST",
+				body: new FormData(form),
+				headers: { Accept: "application/json" },
+			});
+			if (!response.ok) {
+				const data = await response.json().catch(() => ({}));
+				const details = Array.isArray(data.errors) ? data.errors.map((e) => e.message).join("; ") : "";
+				throw new Error(details || `код ${response.status}`);
+			}
 			resetForm();
+			openModal(firstName);
+		} catch (error) {
+			const reason = error instanceof TypeError ? "немає з'єднання з сервером" : error.message;
+			formStatus.textContent = `Не вдалося надіслати повідомлення (${reason}). Спробуйте ще раз за хвилину або напишіть на support@nextgame.com — введений текст збережено.`;
+		} finally {
 			isSubmitting = false;
 			submitButton.disabled = false;
 			submitButton.textContent = "Надіслати";
-			openModal(firstName);
-		}, 800);
+		}
 	}
 
 	// Очищення після успіху: значення, стани полів, лічильник і прапорці.
