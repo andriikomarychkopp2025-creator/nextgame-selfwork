@@ -64,16 +64,16 @@ CSS плагінів підключено в `<head>`, JS — перед `</body
 
 ## Теми
 
-У шапці кожної сторінки є перемикач темної (основної) і світлої теми. Кольори задано CSS-змінними в `css/style.css`, Tailwind читає їх через `js/tailwind.config.js`; вибір зберігається в `localStorage` (`js/theme.js`, `js/main.js`).
+У шапці кожної сторінки є перемикач темної (основної) і світлої теми. Кольори задано CSS-змінними в `css/style.css`, Tailwind читає їх через `tailwind.config.js`; вибір зберігається в `localStorage` (`js/theme.js`, `js/main.js`).
 
 ## Стек
 
-HTML5, Tailwind CSS (Play CDN), власні стилі CSS, JavaScript (Vanilla JS), Swiper, Fancybox, Typed.js, AOS.
+HTML5, Tailwind CSS 3 (Tailwind CLI), власні стилі CSS, JavaScript (Vanilla JS), Swiper, Fancybox, Typed.js, AOS, qrcode-generator. CI/CD — GitHub Actions → Vercel, перевірка Lighthouse CI.
 
 ## Live Demo
 
-- Vercel: https://nextgame-lab11.vercel.app
-- GitHub: https://github.com/andriikomarychkopp2025-creator/nextgame-lab11
+- Vercel: https://nextgame-lab12.vercel.app
+- GitHub: https://github.com/andriikomarychkopp2025-creator/nextgame-lab12
 
 ## Автор
 

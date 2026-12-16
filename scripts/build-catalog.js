@@ -81,7 +81,8 @@ const formatCount = (count) =>
 		? `${(count / 1e6).toLocaleString("uk-UA", { maximumFractionDigits: 1 })} млн`
 		: `${Math.round(count / 1e3).toLocaleString("uk-UA")} тис.`;
 
-// Популярні — за кількістю відгуків у Steam (скільки людей грали й лишили відгук)
+// Популярні — за кількістю відгуків у Steam (скільки людей грали й лишили відгук).
+// Слайд — <div>, бо Swiper додає йому role="group", а для <article> ця роль недопустима; картка всередині — <article>
 const popular = [...NEXTGAME_GAMES].sort((a, b) => b.ratings.steam.count - a.ratings.steam.count).slice(0, POPULAR_COUNT);
 
 const slide = (game, index) => {
@@ -89,8 +90,8 @@ const slide = (game, index) => {
 	const steam = game.ratings.steam;
 	const imgLoading = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
 	const caption = escapeHtml(`${game.title} — ${game.genreLabel} · ${formatHours(game)} · ${formatPrice(game)}`);
-	return `\t\t\t\t\t\t<article class="swiper-slide">
-							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+	return `\t\t\t\t\t\t<div class="swiper-slide">
+							<article class="ng-lift flex h-full flex-col border border-line bg-surface">
 								<a href="${gameCover(game)}" data-fancybox="popular-games" data-caption="${caption}" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
 									<img src="${gameCover(game)}" alt="Обкладинка гри ${title}" width="460" height="215" ${imgLoading} decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
 									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#${index + 1}</span>
@@ -106,8 +107,8 @@ const slide = (game, index) => {
 										<a href="catalog.html#game-${game.id}" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про ${title}</span></a>
 									</div>
 								</div>
-							</div>
-						</article>`;
+							</article>
+						</div>`;
 };
 
 // Калькулятор: лише ігри з фіналом, за абеткою; за замовчуванням обрано «Відьмака 3»
@@ -132,7 +133,7 @@ index = index
 	.replace(/(<input id="pt-game"[^>]*?value=")[^"]*(")/, `$1${escapeHtml(defaultGame.title)}$2`)
 	.replace(/(<img data-pt="cover" src=")[^"]*(")/, `$1${gameCover(defaultGame)}$2`);
 fs.writeFileSync(INDEX, index);
-console.log(`index.html: ${popular.length} популярних ігор у слайдері, ${finite.length} ігор у калькуляторі`);
+console.log(`index.html: слайдер — ${popular.length}, калькулятор — ${finite.length} ігор`);
 
 // Кількість ігор у текстах сторінок (<span data-games-total>43</span>)
 for (const file of ["about.html", "how-it-works.html"]) {

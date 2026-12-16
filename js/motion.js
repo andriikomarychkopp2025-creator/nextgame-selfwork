@@ -107,12 +107,4 @@
 
 	observe(document);
 	bindTilt(document);
-
-	// Для розмітки, яку скрипти додають пізніше (картки квізу, сторінки каталогу)
-	window.NextGameMotion = {
-		refresh(scope) {
-			observe(scope);
-			bindTilt(scope);
-		},
-	};
 })();
