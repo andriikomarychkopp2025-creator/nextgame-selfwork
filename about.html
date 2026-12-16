@@ -85,45 +85,77 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-16">
+	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-20">
 		<section class="flex flex-col gap-4">
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Про нас</h1>
 			<p class="text-lg leading-[27px] text-muted">Навіщо існує NextGame і як ми підходимо до рекомендацій ігор.</p>
 		</section>
-		<div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-20">
-			<section class="min-w-0 flex flex-col gap-6">
+		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-20">
+			<section data-reveal class="min-w-0 flex flex-col gap-6">
 				<h2 class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Хто ми</h2>
 				<p class="text-lg leading-[27px] text-ink">NextGame — сервіс автоматичного підбору відеоігор. Він допомагає швидко знайти гру, яка вміститься у твій вільний час, піде на твоїй платформі та не вийде за бюджет.</p>
-				<p class="text-base leading-6 text-muted">Ми поєднуємо відкриті дані: каталоги й ціни — зі Steam API, тривалість проходження — від спільноти HowLongToBeat. Алгоритм зводить їх із твоїми умовами за хвилину.</p>
+				<p class="text-base leading-6 text-muted">Ми поєднуємо відкриті дані: каталоги й ціни — зі Steam, оцінки гравців — зі Steam, Epic Games Store і PlayStation Store, тривалість проходження — від спільноти HowLongToBeat. Алгоритм зводить їх із твоїми умовами за хвилину.</p>
 			</section>
-			<section class="min-w-0 flex flex-col gap-6 p-4 sm:p-8 bg-surface border border-line">
-				<h2 class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Чого ми прагнемо</h2>
-				<p class="text-2xl leading-8 font-semibold text-brand-soft">Менше вибору — більше гри.</p>
+			<!-- Місія — цитата з акцентною лінією, а не картка. Лінія «виростає» при появі (.quote-line) -->
+			<section data-reveal="left" class="quote-line min-w-0 flex flex-col gap-5 py-2 pl-7 sm:pl-10" aria-labelledby="mission-title">
+				<h2 id="mission-title" class="text-sm font-semibold uppercase leading-5 tracking-[0.12em] text-brand-soft">Чого ми прагнемо</h2>
+				<blockquote>
+					<p class="text-[34px] leading-[42px] font-semibold text-ink sm:text-[48px] sm:leading-[56px]">Менше вибору — <span class="bg-gradient-to-r from-brand-soft to-accent-bright bg-clip-text text-transparent">більше гри.</span></p>
+				</blockquote>
 				<p class="text-base leading-6 text-muted">Хочемо, щоб вільний вечір закінчувався грою, а не годинами в магазинах та оглядах. Тому підбір займає хвилину й не потребує реєстрації.</p>
 			</section>
 		</div>
-		<section class="flex flex-col gap-10">
+
+		<!-- NextGame у цифрах — рядок великих чисел з тонкими розділювачами; числа «набігають» (js/motion.js) -->
+		<section aria-labelledby="numbers-title" class="flex flex-col gap-6">
+			<h2 id="numbers-title" class="sr-only">NextGame у цифрах</h2>
+			<dl data-reveal-group class="grid grid-cols-2 border-y border-line lg:grid-cols-4">
+				<div data-reveal class="flex flex-col gap-2 border-b border-r border-line px-2 py-8 sm:px-6 lg:border-b-0">
+					<dt class="order-2 text-sm leading-5 text-muted">ігри в базі — з цінами, тривалістю й трейлерами</dt>
+					<dd class="order-1 text-[44px] leading-none font-semibold text-ink sm:text-[56px]"><span data-count="43" data-games-total>43</span></dd>
+				</div>
+				<div data-reveal class="flex flex-col gap-2 border-b border-line px-2 py-8 sm:px-6 lg:border-b-0 lg:border-r">
+					<dt class="order-2 text-sm leading-5 text-muted">магазини з оцінками гравців: Steam, Epic, PS Store</dt>
+					<dd class="order-1 text-[44px] leading-none font-semibold text-brand-soft sm:text-[56px]"><span data-count="3">3</span></dd>
+				</div>
+				<div data-reveal class="flex flex-col gap-2 border-r border-line px-2 py-8 sm:px-6">
+					<dt class="order-2 text-sm leading-5 text-muted">коротких питань у квізі</dt>
+					<dd class="order-1 text-[44px] leading-none font-semibold text-ink sm:text-[56px]"><span data-count="6">6</span></dd>
+				</div>
+				<div data-reveal class="flex flex-col gap-2 px-2 py-8 sm:px-6">
+					<dt class="order-2 text-sm leading-5 text-muted">вартість підбору — і жодної реєстрації</dt>
+					<dd class="order-1 text-[44px] leading-none font-semibold text-accent-bright sm:text-[56px]"><span data-count="0">0</span>&nbsp;₴</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- Принципи — нумерований список з великими контурними цифрами й тонкими лініями між рядками.
+		     Під курсором рядок зсувається, а цифра заповнюється кольором -->
+		<section class="flex flex-col gap-8" aria-labelledby="principles-title">
 			<div class="flex flex-col gap-3">
-				<h2 class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Чому ми це робимо</h2>
+				<h2 id="principles-title" class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Чому ми це робимо</h2>
 				<p class="text-base leading-6 text-muted">Каталоги ростуть щодня, а вільного часу не більшає. Тому NextGame тримається трьох принципів.</p>
 			</div>
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-				<div class="flex flex-col gap-4 p-6 bg-surface border border-line">
+			<ol data-reveal-group class="flex flex-col border-t border-line">
+				<li data-reveal="left" class="principle grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-6 gap-y-2 border-b border-line py-7 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)] md:items-center md:gap-x-10">
+					<span class="outline-num row-span-2 text-[56px] leading-none font-bold md:row-span-1 md:text-[72px]" aria-hidden="true">01</span>
 					<h3 class="text-xl leading-[26px] font-semibold text-ink">Твої умови понад усе</h3>
 					<p class="text-base leading-6 text-muted">Рекомендації будуються від твого часу, платформ і бюджету, а не від того, що зараз у трендах.</p>
-				</div>
-				<div class="flex flex-col gap-4 p-6 bg-surface border border-line">
+				</li>
+				<li data-reveal="left" class="principle grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-6 gap-y-2 border-b border-line py-7 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)] md:items-center md:gap-x-10">
+					<span class="outline-num row-span-2 text-[56px] leading-none font-bold md:row-span-1 md:text-[72px]" aria-hidden="true">02</span>
 					<h3 class="text-xl leading-[26px] font-semibold text-ink">Повага до твого часу</h3>
 					<p class="text-base leading-6 text-muted">Показуємо, скільки годин займе гра, ще до покупки — щоб ти не починав епопею на 80 годин, маючи лише вечір.</p>
-				</div>
-				<div class="flex flex-col gap-4 p-6 bg-surface border border-line">
+				</li>
+				<li data-reveal="left" class="principle grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-6 gap-y-2 border-b border-line py-7 md:grid-cols-[120px_minmax(0,1fr)_minmax(0,1.4fr)] md:items-center md:gap-x-10">
+					<span class="outline-num row-span-2 text-[56px] leading-none font-bold md:row-span-1 md:text-[72px]" aria-hidden="true">03</span>
 					<h3 class="text-xl leading-[26px] font-semibold text-ink">Доступно для всіх</h3>
 					<p class="text-base leading-6 text-muted">Безкоштовно і без реєстрації. Враховуємо передплати, які в тебе вже є, щоб не доводилося платити двічі.</p>
-				</div>
-			</div>
+				</li>
+			</ol>
 		</section>
 		<!-- ===== МЕДІА: карта Google Maps — НУ «Львівська політехніка» ===== -->
-		<section aria-labelledby="map-title" class="grid grid-cols-1 items-start gap-6 md:grid-cols-3 lg:gap-10">
+		<section data-reveal aria-labelledby="map-title" class="grid grid-cols-1 items-start gap-6 md:grid-cols-3 lg:gap-10">
 			<div class="flex min-w-0 flex-col gap-4">
 				<h2 id="map-title" class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Де нас знайти</h2>
 				<p class="text-base leading-6 text-muted">NextGame створено в Національному університеті «Львівська політехніка».</p>
@@ -134,7 +166,7 @@
 				<iframe src="https://www.google.com/maps?q=%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9%20%D1%83%D0%BD%D1%96%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%20%C2%AB%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%20%D0%BF%D0%BE%D0%BB%D1%96%D1%82%D0%B5%D1%85%D0%BD%D1%96%D0%BA%D0%B0%C2%BB&amp;z=16&amp;output=embed" title="Карта: Національний університет «Львівська політехніка», Львів" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0 size-full border-0"></iframe>
 			</div>
 		</section>
-		<section class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-20 p-6 sm:p-10 bg-raised border border-line">
+		<section data-reveal class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-20 p-6 sm:p-10 bg-raised border border-line">
 			<div class="min-w-0 flex flex-col items-start gap-5">
 				<h2 class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Контакти</h2>
 				<p class="text-base leading-6 text-muted">Маєш ідею, помітив помилку в даних про гру чи хочеш співпрацювати? Напиши нам на пошту.</p>
@@ -196,5 +228,7 @@
 	<!-- ЛР12: QR-код (бібліотека з assets/vendor/, SRI) -->
 	<script src="assets/vendor/qrcode/qrcode.min.js" integrity="sha384-oz8R/mLx1nIBhBSDW0DTmPD6OnWLg1IcZKvR2BMiQXTXvv2Ywx+fkodNrm00Co72" crossorigin="anonymous"></script>
 	<script src="js/qr.js"></script>
+	<!-- Поява блоків при прокручуванні й лічильники -->
+	<script src="js/motion.js"></script>
 </body>
 </html>

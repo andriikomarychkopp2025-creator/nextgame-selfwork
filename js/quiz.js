@@ -212,12 +212,16 @@
 		const lines = reasons(game, answers)
 			.map(({ ok, text }) => `<li>${ok ? '<span class="text-accent-bright" aria-hidden="true">✓</span>' : '<span class="text-muted" aria-hidden="true">–</span>'} <span class="sr-only">${ok ? "Плюс: " : "Мінус: "}</span>${escapeHtml(text)}</li>`)
 			.join("");
-		return `<article class="flex flex-col border border-line bg-surface">
+		// Обгортка [data-reveal] — поява при прокручуванні (js/motion.js), .ng-lift — картка «спливає» під курсором
+		return `<div data-reveal class="flex"><article class="ng-lift flex w-full flex-col border border-line bg-surface">
 			<div class="flex items-center justify-between bg-raised px-5 py-4">
 				<span class="text-sm font-semibold leading-[17px] text-muted">${heading}</span>
-				<span class="text-[32px] font-semibold leading-[39px] text-accent-bright"><span class="sr-only">Збіг </span>${match}%</span>
+				<span class="text-[32px] font-semibold leading-[39px] text-accent-bright"><span class="sr-only">Збіг ${match}%</span><span aria-hidden="true" data-count="${match}" data-count-suffix="%">${match}%</span></span>
 			</div>
-			<img src="${gameCover(game)}" alt="Обкладинка гри ${title}" width="460" height="215" decoding="async" class="aspect-[460/215] w-full border-y border-line bg-raised object-cover">
+			<div class="h-1 bg-track" aria-hidden="true"><div class="match-bar__fill h-full bg-gradient-to-r from-brand to-accent-bright" style="width: ${match}%"></div></div>
+			<div class="overflow-hidden border-b border-line">
+				<img src="${gameCover(game)}" alt="Обкладинка гри ${title}" width="460" height="215" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+			</div>
 			<div class="flex flex-auto flex-col gap-4 p-5">
 				<h3 class="text-xl font-semibold leading-[26px] text-ink">${title}</h3>
 				<div class="flex flex-wrap gap-1.5 text-[13px] leading-4 text-ink">
@@ -238,7 +242,7 @@
 					<a href="catalog.html#game-${game.id}" class="inline-flex min-h-11 items-center justify-center text-sm leading-[17px] text-muted underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Трейлер і оцінки<span class="sr-only"> гри ${title}</span></a>
 				</div>
 			</div>
-		</article>`;
+		</article></div>`;
 	};
 
 	const plural = (n, [one, few, many]) => {
@@ -292,7 +296,9 @@
 			top.length === 3 ? "3 найкращі збіги" : `${top.length} ${plural(top.length, ["точний збіг", "точні збіги", "точних збігів"])}`;
 		root.querySelector("[data-quiz-total]").textContent =
 			`Усього підходить ${found.length} ${plural(found.length, ["гра", "гри", "ігор"])} · відсортовано за Match %`;
-		root.querySelector("[data-quiz-cards]").innerHTML = top.map((item) => card(item, "Match")).join("");
+		const cards = root.querySelector("[data-quiz-cards]");
+		cards.innerHTML = top.map((item) => card(item, "Match")).join("");
+		cards.setAttribute("data-reveal-group", ""); // картки з'являються по черзі
 		return;
 	}
 
@@ -371,6 +377,7 @@
 		// з поправкою −10 % за одну невиконану умову
 		const nearest = best.near;
 		near.innerHTML = nearest.map((item) => card(item, "Близький збіг")).join("");
+		near.setAttribute("data-reveal-group", "");
 		const low = Math.min(...nearest.map((item) => item.match));
 		const high = Math.max(...nearest.map((item) => item.match));
 		root.querySelector("[data-nm-range]").textContent = `Match ${low === high ? low : `${low}–${high}`}% · без одного фільтра`;

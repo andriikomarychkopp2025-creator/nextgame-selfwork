@@ -85,98 +85,172 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-12">
+	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto py-10 md:py-16 px-6 flex flex-col gap-20">
 		<section class="flex flex-col gap-4">
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Як це працює</h1>
 			<p class="text-lg leading-[27px] text-muted">6 коротких питань — і добірка ігор саме під тебе. Близько хвилини, без реєстрації.</p>
 		</section>
-		<section class="flex flex-col gap-6">
-			<h2 class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">6 кроків підбору</h2>
-			<ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-				<li class="flex flex-col items-start gap-3 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-brand-soft">01</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Гравці</h3>
-					<p class="text-[15px] leading-[22px] text-muted">Соло, дуо чи компанія.</p>
+
+		<!-- Кроки квізу — лінія з точками, а не картки. Останній крок має фон сторінки, щоб лінія не виходила за його точку. Лінія «малюється», коли блок доходить до екрана
+		     (css/style.css: .steps, js/motion.js) -->
+		<section class="flex flex-col gap-8" aria-labelledby="steps-title">
+			<h2 id="steps-title" class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">6 кроків підбору</h2>
+			<ol data-reveal data-reveal-group class="steps grid grid-cols-1 gap-8 lg:grid-cols-6 lg:gap-4">
+				<li data-reveal class="steps__item relative flex items-start gap-5 lg:flex-col lg:gap-4">
+					<span class="steps__dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-page text-base font-semibold text-brand-soft" aria-hidden="true">01</span>
+					<div class="flex flex-col gap-1.5 pt-2.5 lg:pt-0">
+						<h3 class="text-lg leading-6 font-semibold text-ink"><span class="sr-only">Крок 1. </span>Гравці</h3>
+						<p class="text-[15px] leading-[22px] text-muted">Соло, дуо чи компанія.</p>
+					</div>
 				</li>
-				<li class="flex flex-col items-start gap-3 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-brand-soft">02</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Жанр</h3>
-					<p class="text-[15px] leading-[22px] text-muted">Один або кілька, зокрема PvP.</p>
+				<li data-reveal class="steps__item relative flex items-start gap-5 lg:flex-col lg:gap-4">
+					<span class="steps__dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-page text-base font-semibold text-brand-soft" aria-hidden="true">02</span>
+					<div class="flex flex-col gap-1.5 pt-2.5 lg:pt-0">
+						<h3 class="text-lg leading-6 font-semibold text-ink"><span class="sr-only">Крок 2. </span>Жанр</h3>
+						<p class="text-[15px] leading-[22px] text-muted">Один або кілька, зокрема PvP.</p>
+					</div>
 				</li>
-				<li class="flex flex-col items-start gap-3 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-brand-soft">03</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Тривалість</h3>
-					<p class="text-[15px] leading-[22px] text-muted">Скільки годин займає гра: історія + доп. завдання.</p>
+				<li data-reveal class="steps__item relative flex items-start gap-5 lg:flex-col lg:gap-4">
+					<span class="steps__dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-page text-base font-semibold text-brand-soft" aria-hidden="true">03</span>
+					<div class="flex flex-col gap-1.5 pt-2.5 lg:pt-0">
+						<h3 class="text-lg leading-6 font-semibold text-ink"><span class="sr-only">Крок 3. </span>Тривалість</h3>
+						<p class="text-[15px] leading-[22px] text-muted">Скільки годин займає гра: історія + доп. завдання.</p>
+					</div>
 				</li>
-				<li class="flex flex-col items-start gap-3 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-brand-soft">04</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Поріг входження</h3>
-					<p class="text-[15px] leading-[22px] text-muted">Від «сів і зіграв» до хардкорних систем.</p>
+				<li data-reveal class="steps__item relative flex items-start gap-5 lg:flex-col lg:gap-4">
+					<span class="steps__dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-page text-base font-semibold text-brand-soft" aria-hidden="true">04</span>
+					<div class="flex flex-col gap-1.5 pt-2.5 lg:pt-0">
+						<h3 class="text-lg leading-6 font-semibold text-ink"><span class="sr-only">Крок 4. </span>Поріг входження</h3>
+						<p class="text-[15px] leading-[22px] text-muted">Від «сів і зіграв» до хардкорних систем.</p>
+					</div>
 				</li>
-				<li class="flex flex-col items-start gap-3 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-brand-soft">05</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Платформа</h3>
-					<p class="text-[15px] leading-[22px] text-muted">PC, PlayStation, Xbox, Switch чи портативні ПК.</p>
+				<li data-reveal class="steps__item relative flex items-start gap-5 lg:flex-col lg:gap-4">
+					<span class="steps__dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-page text-base font-semibold text-brand-soft" aria-hidden="true">05</span>
+					<div class="flex flex-col gap-1.5 pt-2.5 lg:pt-0">
+						<h3 class="text-lg leading-6 font-semibold text-ink"><span class="sr-only">Крок 5. </span>Платформа</h3>
+						<p class="text-[15px] leading-[22px] text-muted">PC, PlayStation, Xbox, Switch чи портативні ПК.</p>
+					</div>
 				</li>
-				<li class="flex flex-col items-start gap-3 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-brand-soft">06</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Вартість</h3>
-					<p class="text-[15px] leading-[22px] text-muted">Від безкоштовних до 4 000 ₴ і більше.</p>
+				<li data-reveal class="steps__item relative z-[5] bg-page flex items-start gap-5 lg:flex-col lg:gap-4">
+					<span class="steps__dot relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-accent-bright bg-page text-base font-semibold text-accent-bright" aria-hidden="true">06</span>
+					<div class="flex flex-col gap-1.5 pt-2.5 lg:pt-0">
+						<h3 class="text-lg leading-6 font-semibold text-ink"><span class="sr-only">Крок 6. </span>Вартість</h3>
+						<p class="text-[15px] leading-[22px] text-muted">Від безкоштовних до 4 000 ₴ і більше.</p>
+					</div>
 				</li>
 			</ol>
-			<div class="mt-2 flex flex-col gap-5">
-				<h3 class="text-xl leading-6 font-semibold text-ink">Від шести відповідей до зрозумілого вибору</h3>
-				<ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-					<li class="flex flex-col items-start gap-4 p-6 bg-raised border border-line rounded-lg">
-						<span class="text-[28px] leading-[34px] text-brand-soft">01</span>
-						<h4 class="text-xl leading-[26px] font-semibold text-ink">Збираємо контекст</h4>
+		</section>
+
+		<!-- Від відповідей до вибору — «воронка»: смуги звужуються від усієї бази до однієї гри.
+		     Смуги розгортаються по черзі при прокручуванні (css/style.css: .funnel__bar) -->
+		<section class="flex flex-col gap-8" aria-labelledby="funnel-title">
+			<div class="flex max-w-[720px] flex-col gap-3">
+				<h2 id="funnel-title" class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Від шести відповідей до зрозумілого вибору</h2>
+				<p class="text-base leading-6 text-muted">Кожен етап звужує список: з усієї бази лишаються ігри, які справді тобі підходять.</p>
+			</div>
+			<ol data-reveal-group class="flex flex-col gap-6 md:gap-4">
+				<li data-reveal class="funnel__row grid grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+					<div class="flex justify-center" aria-hidden="true">
+						<div class="funnel__bar flex h-14 w-full items-center justify-center bg-gradient-to-r from-primary to-brand px-4 text-sm font-semibold text-white"><span data-games-total>43</span>&nbsp;гри в базі</div>
+					</div>
+					<div class="flex flex-col gap-1">
+						<h3 class="text-xl leading-[26px] font-semibold text-ink">1. Збираємо контекст</h3>
 						<p class="text-base leading-6 text-muted">Шість відповідей: гравці, жанр, тривалість, поріг входження, платформа й вартість.</p>
-					</li>
-					<li class="flex flex-col items-start gap-4 p-6 bg-raised border border-line rounded-lg">
-						<span class="text-[28px] leading-[34px] text-brand-soft">02</span>
-						<h4 class="text-xl leading-[26px] font-semibold text-ink">Відсіюємо несумісне</h4>
+					</div>
+				</li>
+				<li data-reveal class="funnel__row grid grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+					<div class="flex justify-center" aria-hidden="true">
+						<div class="funnel__bar flex h-14 w-[72%] items-center justify-center bg-gradient-to-r from-brand to-brand-soft px-4 text-sm font-semibold text-white">Сумісні з тобою</div>
+					</div>
+					<div class="flex flex-col gap-1">
+						<h3 class="text-xl leading-[26px] font-semibold text-ink">2. Відсіюємо несумісне</h3>
 						<p class="text-base leading-6 text-muted">Прибираємо варіанти, що не підходять за платформою, тривалістю або ціною.</p>
-					</li>
-					<li class="flex flex-col items-start gap-4 p-6 bg-raised border border-line rounded-lg">
-						<span class="text-[28px] leading-[34px] text-brand-soft">03</span>
-						<h4 class="text-xl leading-[26px] font-semibold text-ink">Пояснюємо Match %</h4>
+					</div>
+				</li>
+				<li data-reveal class="funnel__row grid grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+					<div class="flex justify-center" aria-hidden="true">
+						<div class="funnel__bar flex h-14 w-[46%] items-center justify-center bg-gradient-to-r from-brand-soft to-accent px-4 text-sm font-semibold text-white">Топ за Match %</div>
+					</div>
+					<div class="flex flex-col gap-1">
+						<h3 class="text-xl leading-[26px] font-semibold text-ink">3. Пояснюємо Match %</h3>
 						<p class="text-base leading-6 text-muted">Вище — ігри з кращим збігом із твоїм контекстом. Пояснюємо кожен збіг словами.</p>
-					</li>
-					<li class="flex flex-col items-start gap-4 p-6 bg-raised border border-line rounded-lg">
-						<span class="text-[28px] leading-[34px] text-brand-soft">04</span>
-						<h4 class="text-xl leading-[26px] font-semibold text-ink">Залишаємо вибір тобі</h4>
+					</div>
+				</li>
+				<li data-reveal class="funnel__row grid grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+					<div class="flex justify-center" aria-hidden="true">
+						<div class="funnel__bar flex h-14 w-[26%] min-w-[9rem] items-center justify-center bg-accent-bright px-4 text-sm font-semibold text-page">Твій вибір</div>
+					</div>
+					<div class="flex flex-col gap-1">
+						<h3 class="text-xl leading-[26px] font-semibold text-ink">4. Залишаємо вибір тобі</h3>
 						<p class="text-base leading-6 text-muted">Порівняй відповідні ігри й обери, у що грати. Match % — орієнтир, не гарантія.</p>
-					</li>
-				</ol>
-				<p class="text-[13px] leading-[19.5px] text-muted">У поясненні Match % ти бачиш причини: «підходить для гри вдвох», «твій жанр», «вкладається в обрану тривалість», «є на твоїй платформі», «відповідає бюджету».</p>
+					</div>
+				</li>
+			</ol>
+			<div class="flex flex-col gap-4">
+				<p class="text-base leading-6 text-muted">Під кожною грою в результатах — причини, чому вона потрапила у список:</p>
+				<ul data-reveal-group class="flex flex-wrap gap-2.5" aria-label="Приклади пояснень Match %">
+					<li data-reveal="scale" class="reason-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm leading-5 text-muted"><span class="text-accent-bright" aria-hidden="true">✓</span>Підходить для гри вдвох</li>
+					<li data-reveal="scale" class="reason-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm leading-5 text-muted"><span class="text-accent-bright" aria-hidden="true">✓</span>Твій жанр — пригоди</li>
+					<li data-reveal="scale" class="reason-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm leading-5 text-muted"><span class="text-accent-bright" aria-hidden="true">✓</span>Вкладається в ≈ 20 годин</li>
+					<li data-reveal="scale" class="reason-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm leading-5 text-muted"><span class="text-accent-bright" aria-hidden="true">✓</span>Є на твоїй платформі</li>
+					<li data-reveal="scale" class="reason-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm leading-5 text-muted"><span class="text-accent-bright" aria-hidden="true">✓</span>Відповідає бюджету</li>
+					<li data-reveal="scale" class="reason-chip inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm leading-5 text-muted"><span aria-hidden="true">–</span>Складніша: глибока система</li>
+				</ul>
 			</div>
 		</section>
-		<section class="flex flex-col gap-6">
-			<h2 class="text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Чому це працює краще за звичайні каталоги</h2>
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-				<div class="flex flex-col items-start gap-4 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-accent-bright">01</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Заощадження часу</h3>
-					<p class="text-base leading-6 text-muted">Замість 40 хвилин гортання Steam чи PS Store — 60 секунд на тест і прямий запуск.</p>
-				</div>
-				<div class="flex flex-col items-start gap-4 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-accent-bright">02</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Прозорий Match %</h3>
-					<p class="text-base leading-6 text-muted">Алгоритм пояснює, чому саме ця гра підійшла. Жодних спонсорованих позицій у видачі.</p>
-				</div>
-				<div class="flex flex-col items-start gap-4 p-6 bg-surface border border-line rounded-lg">
-					<span class="text-[28px] leading-[34px] text-accent-bright">03</span>
-					<h3 class="text-xl leading-[26px] font-semibold text-ink">Без конфліктів у кооп</h3>
-					<p class="text-base leading-6 text-muted">Враховуємо кількість гравців і платформи, щоб гра підійшла всій компанії.</p>
-				</div>
+
+		<!-- Порівняння — таблиця «звичайний каталог / NextGame» замість трьох карток.
+		     На телефоні рядок таблиці стає блоком: назва рядка зверху, дві відповіді під нею -->
+		<section class="flex flex-col gap-8" aria-labelledby="compare-title">
+			<div class="flex flex-wrap items-end justify-between gap-6">
+				<h2 id="compare-title" class="max-w-[640px] text-2xl leading-8 font-semibold sm:text-[32px] sm:leading-10 text-ink">Чому це працює краще за звичайні каталоги</h2>
+				<p data-reveal="scale" class="flex items-baseline gap-3 text-ink">
+					<span class="sr-only">Замість 40 хвилин — 60 секунд</span>
+					<span class="text-[40px] leading-none font-semibold text-muted line-through decoration-danger decoration-2" aria-hidden="true"><span data-count="40">40</span> хв</span>
+					<span class="text-2xl text-muted" aria-hidden="true">→</span>
+					<span class="text-[56px] leading-none font-semibold text-accent-bright" aria-hidden="true"><span data-count="60">60</span> с</span>
+				</p>
 			</div>
+			<table class="w-full border-collapse text-left">
+				<caption class="sr-only">Порівняння звичайного каталогу ігор і NextGame</caption>
+				<thead class="hidden md:table-header-group">
+					<tr class="border-b border-line">
+						<th scope="col" class="w-[22%] py-4 pr-6 text-sm font-semibold uppercase tracking-[0.08em] text-muted">Що важливо</th>
+						<th scope="col" class="w-[36%] py-4 pr-6 text-sm font-semibold uppercase tracking-[0.08em] text-muted">Звичайний каталог</th>
+						<th scope="col" class="w-[42%] bg-brand/10 px-6 py-4 text-sm font-semibold uppercase tracking-[0.08em] text-brand-soft">NextGame</th>
+					</tr>
+				</thead>
+				<tbody data-reveal-group>
+					<tr data-reveal class="grid grid-cols-1 gap-2 border-b border-line py-5 md:table-row md:py-0">
+						<th scope="row" class="text-lg leading-6 font-semibold text-ink md:py-6 md:pr-6 md:align-top">Час на вибір</th>
+						<td class="text-base leading-6 text-muted md:py-6 md:pr-6 md:align-top"><span class="text-danger" aria-hidden="true">✕ </span><span class="sr-only">Звичайний каталог: </span>40 хвилин гортання Steam чи PS Store</td>
+						<td class="text-base leading-6 text-ink md:bg-brand/10 md:px-6 md:py-6 md:align-top"><span class="text-accent-bright" aria-hidden="true">✓ </span><span class="sr-only">NextGame: </span>60 секунд на тест і прямий запуск</td>
+					</tr>
+					<tr data-reveal class="grid grid-cols-1 gap-2 border-b border-line py-5 md:table-row md:py-0">
+						<th scope="row" class="text-lg leading-6 font-semibold text-ink md:py-6 md:pr-6 md:align-top">Чому саме ця гра</th>
+						<td class="text-base leading-6 text-muted md:py-6 md:pr-6 md:align-top"><span class="text-danger" aria-hidden="true">✕ </span><span class="sr-only">Звичайний каталог: </span>Тренди, знижки й спонсоровані місця у видачі</td>
+						<td class="text-base leading-6 text-ink md:bg-brand/10 md:px-6 md:py-6 md:align-top"><span class="text-accent-bright" aria-hidden="true">✓ </span><span class="sr-only">NextGame: </span>Прозорий Match %: алгоритм пояснює кожен збіг, без реклами</td>
+					</tr>
+					<tr data-reveal class="grid grid-cols-1 gap-2 border-b border-line py-5 md:table-row md:py-0">
+						<th scope="row" class="text-lg leading-6 font-semibold text-ink md:py-6 md:pr-6 md:align-top">Гра в компанії</th>
+						<td class="text-base leading-6 text-muted md:py-6 md:pr-6 md:align-top"><span class="text-danger" aria-hidden="true">✕ </span><span class="sr-only">Звичайний каталог: </span>Платформи й кооператив перевіряєш сам</td>
+						<td class="text-base leading-6 text-ink md:bg-brand/10 md:px-6 md:py-6 md:align-top"><span class="text-accent-bright" aria-hidden="true">✓ </span><span class="sr-only">NextGame: </span>Враховуємо кількість гравців і платформи — гра підійде всій компанії</td>
+					</tr>
+					<tr data-reveal class="grid grid-cols-1 gap-2 border-b border-line py-5 md:table-row md:py-0">
+						<th scope="row" class="text-lg leading-6 font-semibold text-ink md:py-6 md:pr-6 md:align-top">Тривалість</th>
+						<td class="text-base leading-6 text-muted md:py-6 md:pr-6 md:align-top"><span class="text-danger" aria-hidden="true">✕ </span><span class="sr-only">Звичайний каталог: </span>Дізнаєшся вже після покупки</td>
+						<td class="text-base leading-6 text-ink md:bg-brand/10 md:px-6 md:py-6 md:align-top"><span class="text-accent-bright" aria-hidden="true">✓ </span><span class="sr-only">NextGame: </span>Видно ще до покупки — епопея на 80 годин не застане зненацька</td>
+					</tr>
+				</tbody>
+			</table>
 		</section>
-		<section class="flex flex-wrap items-center gap-x-8 gap-y-6 p-4 sm:p-8 bg-surface border border-brand rounded-xl">
+
+		<section data-reveal="scale" class="flex flex-wrap items-center gap-x-8 gap-y-6 p-4 sm:p-8 bg-surface border border-brand rounded-xl">
 			<div class="flex-[1_1_360px] min-w-0 flex flex-col gap-3">
 				<h2 class="text-[28px] leading-[35px] font-semibold text-ink">Готовий знайти гру?</h2>
 				<p class="text-base leading-6 text-muted">6 питань — і добірка буде за хвилину.</p>
 			</div>
-			<a href="quiz-1.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-primary rounded-md text-sm leading-5 font-semibold text-white hover:bg-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру за 60 секунд</a>
+			<a href="quiz-1.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-primary rounded-md text-sm leading-5 font-semibold text-white hover:bg-brand hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/40 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру за 60 секунд</a>
 		</section>
 	</main>
 
@@ -215,5 +289,7 @@
 	</footer>
 
 	<script src="js/main.js"></script>
+	<!-- Поява блоків при прокручуванні, лінія кроків, воронка, лічильники -->
+	<script src="js/motion.js"></script>
 </body>
 </html>

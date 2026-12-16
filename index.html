@@ -20,6 +20,8 @@
 	<!-- ЛР12: шрифт Inter лежить на сайті (assets/fonts), preload — щоб браузер почав качати його одразу, не чекаючи CSS -->
 	<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Обкладинки слайдера й калькулятора — банери зі Steam CDN: з'єднання відкриваємо заздалегідь -->
+	<link rel="preconnect" href="https://shared.akamai.steamstatic.com">
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
 	<!-- ЛР10: CSS плагінів — у <head>, щоб не було FOUC.
@@ -149,7 +151,7 @@
 				<div class="mb-8 flex flex-wrap items-end justify-between gap-6">
 					<div class="max-w-[640px]">
 						<h2 id="popular-title" class="text-[28px] font-bold leading-[1.2] text-ink md:text-[32px]">Популярні ігри</h2>
-						<p class="mt-3 text-base leading-6 text-muted">Ігри, які найчастіше потрапляють у результати квізу. Натисни на обкладинку, щоб переглянути її на весь екран.</p>
+						<p class="mt-3 text-base leading-6 text-muted">Ігри з найбільшою кількістю відгуків у Steam — у них грає найбільше людей. Натисни на обкладинку, щоб переглянути її на весь екран.</p>
 					</div>
 					<div class="flex items-center gap-3">
 						<a href="catalog.html" class="mr-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-brand-soft transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Увесь каталог</a>
@@ -164,97 +166,243 @@
 
 				<div>
 					<!-- Структура, яку вимагає Swiper: .swiper > .swiper-wrapper > .swiper-slide.
-					     ЛР12: обкладинки у WebP (у 2–3 рази легші за JPG). Перша — LCP-елемент на мобільному,
-					     тому без loading="lazy" і з fetchpriority="high"; решта вантажаться ліниво. -->
-					<div class="swiper popular-swiper">
+					     Слайди генерує scripts/build-catalog.js з js/games-data.js: 12 ігор з найбільшою кількістю відгуків у Steam.
+					     Перша обкладинка — LCP-елемент на мобільному, тому без loading="lazy" і з fetchpriority="high". -->
+					<div class="swiper popular-swiper pb-6 pt-3">
 						<div class="swiper-wrapper">
+						<!-- popular:start -->
 						<article class="swiper-slide">
-							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/god-of-war-ragnarok.webp" data-fancybox="popular-games" data-caption="God of War Ragnarök — Екшн-пригода · ~26 год · 1 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/god-of-war-ragnarok.webp" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" fetchpriority="high" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" data-fancybox="popular-games" data-caption="Counter-Strike 2 — Командний шутер · без фіналу · Безкоштовно" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" alt="Обкладинка гри Counter-Strike 2" width="460" height="215" fetchpriority="high" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#1</span>
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
-									<h3 class="text-xl font-semibold leading-[26px] text-ink">God of War Ragnarök</h3>
-									<p class="text-[13px] leading-[19.5px] text-muted">Екшн-пригода · ~26 год</p>
-									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5</p>
-									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 699 ₴</p>
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Counter-Strike 2</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Командний шутер · без фіналу</p>
+									<p class="text-xs leading-[15px] text-muted">PC</p>
+									<p class="text-xs leading-[15px] text-accent-bright">85% схвальних · 2,7 млн відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+										<a href="catalog.html#game-730" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Counter-Strike 2</span></a>
+									</div>
 								</div>
 							</div>
 						</article>
 						<article class="swiper-slide">
-							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/grand-theft-auto-5.webp" data-fancybox="popular-games" data-caption="Grand Theft Auto V — Екшн у відкритому світі · ~31 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/grand-theft-auto-5.webp" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg" data-fancybox="popular-games" data-caption="Dota 2 — MOBA · без фіналу · Безкоштовно" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg" alt="Обкладинка гри Dota 2" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#2</span>
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
-									<h3 class="text-xl font-semibold leading-[26px] text-ink">Grand Theft Auto V</h3>
-									<p class="text-[13px] leading-[19.5px] text-muted">Екшн у відкритому світі · ~31 год</p>
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Dota 2</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">MOBA · без фіналу</p>
+									<p class="text-xs leading-[15px] text-muted">PC</p>
+									<p class="text-xs leading-[15px] text-accent-bright">87% схвальних · 850 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+										<a href="catalog.html#game-570" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Dota 2</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg" data-fancybox="popular-games" data-caption="HELLDIVERS 2 — Кооперативний шутер · без фіналу · 1 199 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg" alt="Обкладинка гри HELLDIVERS 2" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#3</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">HELLDIVERS 2</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний шутер · без фіналу</p>
 									<p class="text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</p>
-									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
+									<p class="text-xs leading-[15px] text-accent-bright">78% схвальних · 650 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">1 199 ₴</p>
+										<a href="catalog.html#game-553850" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про HELLDIVERS 2</span></a>
+									</div>
 								</div>
 							</div>
 						</article>
 						<article class="swiper-slide">
-							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/resident-evil-4-remake.webp" data-fancybox="popular-games" data-caption="Resident Evil 4 — Хорор на виживання · ~16 год · 1 200 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/resident-evil-4-remake.webp" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg" data-fancybox="popular-games" data-caption="Terraria — 2D-пісочниця з виживанням · ~100 год · 225 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg" alt="Обкладинка гри Terraria" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#4</span>
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
-									<h3 class="text-xl font-semibold leading-[26px] text-ink">Resident Evil 4</h3>
-									<p class="text-[13px] leading-[19.5px] text-muted">Хорор на виживання · ~16 год</p>
-									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox Series</p>
-									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 200 ₴</p>
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Terraria</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">2D-пісочниця з виживанням · ~100 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</p>
+									<p class="text-xs leading-[15px] text-accent-bright">97% схвальних · 607 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">225 ₴</p>
+										<a href="catalog.html#game-105600" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Terraria</span></a>
+									</div>
 								</div>
 							</div>
 						</article>
 						<article class="swiper-slide">
-							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/the-witcher-3-wild-hunt.webp" data-fancybox="popular-games" data-caption="The Witcher 3: Wild Hunt — RPG · ~52 год · 1 349 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/the-witcher-3-wild-hunt.webp" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" data-fancybox="popular-games" data-caption="Baldur&#39;s Gate 3 — Тактична RPG · ~105 год · 899 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" alt="Обкладинка гри Baldur&#39;s Gate 3" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#5</span>
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
-									<h3 class="text-xl font-semibold leading-[26px] text-ink">The Witcher 3: Wild Hunt</h3>
-									<p class="text-[13px] leading-[19.5px] text-muted">RPG · ~52 год</p>
-									<p class="text-xs leading-[15px] text-muted">PC · PS · Xbox · Switch</p>
-									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
-								</div>
-							</div>
-						</article>
-						<article class="swiper-slide">
-							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/dying-light-the-beast.webp" data-fancybox="popular-games" data-caption="Dying Light: The Beast — Зомбі-екшн · ~19 год · 1 599 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/dying-light-the-beast.webp" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
-									<span class="sr-only">: відкрити в галереї</span>
-								</a>
-								<div class="flex flex-auto flex-col items-start gap-2 p-4">
-									<h3 class="text-xl font-semibold leading-[26px] text-ink">Dying Light: The Beast</h3>
-									<p class="text-[13px] leading-[19.5px] text-muted">Зомбі-екшн · ~19 год</p>
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Baldur&#39;s Gate 3</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Тактична RPG · ~105 год</p>
 									<p class="text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</p>
-									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">1 599 ₴</p>
+									<p class="text-xs leading-[15px] text-accent-bright">96% схвальних · 457 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">899 ₴</p>
+										<a href="catalog.html#game-1086940" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Baldur&#39;s Gate 3</span></a>
+									</div>
 								</div>
 							</div>
 						</article>
 						<article class="swiper-slide">
-							<div class="flex h-full flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-								<a href="assets/images/games/need-for-speed-most-wanted.webp" data-fancybox="popular-games" data-caption="Need for Speed: Most Wanted — Перегони · ~20 год · 699 ₴" class="group block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
-									<img src="assets/images/games/need-for-speed-most-wanted.webp" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full object-cover transition-transform duration-300 group-hover:scale-105">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg" data-fancybox="popular-games" data-caption="Apex Legends — Королівська битва · без фіналу · Безкоштовно" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg" alt="Обкладинка гри Apex Legends" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#6</span>
 									<span class="sr-only">: відкрити в галереї</span>
 								</a>
 								<div class="flex flex-auto flex-col items-start gap-2 p-4">
-									<h3 class="text-xl font-semibold leading-[26px] text-ink">Need for Speed: Most Wanted</h3>
-									<p class="text-[13px] leading-[19.5px] text-muted">Перегони · ~20 год</p>
-									<p class="text-xs leading-[15px] text-muted">PC · PS3 · Xbox 360</p>
-									<p class="mt-auto pt-2 text-base font-semibold leading-[19px] text-ink">699 ₴</p>
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Apex Legends</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Королівська битва · без фіналу</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</p>
+									<p class="text-xs leading-[15px] text-accent-bright">76% схвальних · 456 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+										<a href="catalog.html#game-1172470" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Apex Legends</span></a>
+									</div>
 								</div>
 							</div>
 						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" data-fancybox="popular-games" data-caption="ELDEN RING — Екшн-RPG у відкритому світі · ~100 год · 1 799 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="Обкладинка гри ELDEN RING" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#7</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">ELDEN RING</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Екшн-RPG у відкритому світі · ~100 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox</p>
+									<p class="text-xs leading-[15px] text-accent-bright">94% схвальних · 441 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">1 799 ₴</p>
+										<a href="catalog.html#game-1245620" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про ELDEN RING</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" data-fancybox="popular-games" data-caption="Cyberpunk 2077 — RPG у відкритому світі · ~62 год · 1 399 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" alt="Обкладинка гри Cyberpunk 2077" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#8</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Cyberpunk 2077</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">RPG у відкритому світі · ~62 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series · Switch 2</p>
+									<p class="text-xs leading-[15px] text-accent-bright">89% схвальних · 409 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">1 399 ₴</p>
+										<a href="catalog.html#game-1091500" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Cyberpunk 2077</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" data-fancybox="popular-games" data-caption="Stardew Valley — Фермерський симулятор · ~95 год · 229 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" alt="Обкладинка гри Stardew Valley" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#9</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Stardew Valley</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Фермерський симулятор · ~95 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</p>
+									<p class="text-xs leading-[15px] text-accent-bright">98% схвальних · 399 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">229 ₴</p>
+										<a href="catalog.html#game-413150" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Stardew Valley</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg" data-fancybox="popular-games" data-caption="Among Us — Соціальна дедукція · без фіналу · 100 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg" alt="Обкладинка гри Among Us" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#10</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Among Us</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Соціальна дедукція · без фіналу</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</p>
+									<p class="text-xs leading-[15px] text-accent-bright">92% схвальних · 384 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">100 ₴</p>
+										<a href="catalog.html#game-945360" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Among Us</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg" data-fancybox="popular-games" data-caption="Phasmophobia — Кооперативний хорор · без фіналу · 389 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg" alt="Обкладинка гри Phasmophobia" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#11</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Phasmophobia</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний хорор · без фіналу</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</p>
+									<p class="text-xs leading-[15px] text-accent-bright">94% схвальних · 362 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">389 ₴</p>
+										<a href="catalog.html#game-739630" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Phasmophobia</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<article class="swiper-slide">
+							<div class="ng-lift flex h-full flex-col border border-line bg-surface">
+								<a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" data-fancybox="popular-games" data-caption="Red Dead Redemption 2 — Вестерн у відкритому світі · ~80 год · 2 599 ₴" class="group relative block overflow-hidden border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright focus-visible:outline-offset-[-3px]">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Обкладинка гри Red Dead Redemption 2" width="460" height="215" loading="lazy" decoding="async" class="ng-lift__img aspect-[460/215] w-full bg-raised object-cover">
+									<span class="absolute left-3 top-3 bg-chrome/85 px-2 py-1 text-xs font-semibold leading-4 text-ink">#12</span>
+									<span class="sr-only">: відкрити в галереї</span>
+								</a>
+								<div class="flex flex-auto flex-col items-start gap-2 p-4">
+									<h3 class="text-xl font-semibold leading-[26px] text-ink">Red Dead Redemption 2</h3>
+									<p class="text-[13px] leading-[19.5px] text-muted">Вестерн у відкритому світі · ~80 год</p>
+									<p class="text-xs leading-[15px] text-muted">PC · PS4 · Xbox One</p>
+									<p class="text-xs leading-[15px] text-accent-bright">92% схвальних · 332 тис. відгуків у Steam</p>
+									<div class="mt-auto flex w-full items-center justify-between gap-3 pt-2">
+										<p class="text-base font-semibold leading-[19px] text-ink">2 599 ₴</p>
+										<a href="catalog.html#game-1174180" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-soft underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Red Dead Redemption 2</span></a>
+									</div>
+								</div>
+							</div>
+						</article>
+						<!-- popular:end -->
 						</div>
 					</div>
-					<div class="popular-pagination mt-8 flex justify-center"></div>
+					<div class="popular-pagination mt-2 flex justify-center"></div>
 				</div>
 			</div>
 		</section>
@@ -282,30 +430,132 @@
 								<svg class="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 								<svg class="pointer-events-none absolute right-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
 								<ul id="pt-game-list" data-pt="game-list" role="listbox" aria-label="Ігри" class="absolute inset-x-0 top-full z-20 mt-1 hidden max-h-72 overflow-y-auto border border-line bg-surface py-1 shadow-xl shadow-black/30">
-								<li role="option" data-value="witcher-3" data-title="The Witcher 3: Wild Hunt" data-hours="52" data-cover="assets/images/games/the-witcher-3-wild-hunt.webp" data-aliases="the witcher 3 wild hunt відьмак дикий гін ведьмак witcher" aria-selected="true" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/the-witcher-3-wild-hunt-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
-									<span class="flex-auto">The Witcher 3: Wild Hunt</span><span class="shrink-0 text-xs text-muted">~52 год</span>
+								<!-- playtime:start -->
+								<li role="option" data-value="736260" data-title="Baba Is You" data-hours="30" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/header.jpg" data-aliases="baba is you баба" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Baba Is You</span><span class="shrink-0 text-xs text-muted">~30 год</span>
 								</li>
-								<li role="option" data-value="gta-5" data-title="Grand Theft Auto V" data-hours="31" data-cover="assets/images/games/grand-theft-auto-5.webp" data-aliases="grand theft auto v gta 5 gta v гта" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/grand-theft-auto-5-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
-									<span class="flex-auto">Grand Theft Auto V</span><span class="shrink-0 text-xs text-muted">~31 год</span>
+								<li role="option" data-value="2379780" data-title="Balatro" data-hours="30" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg" data-aliases="balatro балатро покер" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Balatro</span><span class="shrink-0 text-xs text-muted">~30 год</span>
 								</li>
-								<li role="option" data-value="god-of-war-ragnarok" data-title="God of War Ragnarök" data-hours="26" data-cover="assets/images/games/god-of-war-ragnarok.webp" data-aliases="god of war ragnarok gow бог війни" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/god-of-war-ragnarok-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
-									<span class="flex-auto">God of War Ragnarök</span><span class="shrink-0 text-xs text-muted">~26 год</span>
+								<li role="option" data-value="1086940" data-title="Baldur&#39;s Gate 3" data-hours="105" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" data-aliases="baldurs gate 3 bg3 балдурс гейт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Baldur&#39;s Gate 3</span><span class="shrink-0 text-xs text-muted">~105 год</span>
 								</li>
-								<li role="option" data-value="nfs-most-wanted" data-title="Need for Speed: Most Wanted" data-hours="20" data-cover="assets/images/games/need-for-speed-most-wanted.webp" data-aliases="need for speed most wanted nfs mw" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/need-for-speed-most-wanted-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
-									<span class="flex-auto">Need for Speed: Most Wanted</span><span class="shrink-0 text-xs text-muted">~20 год</span>
+								<li role="option" data-value="504230" data-title="Celeste" data-hours="13" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" data-aliases="celeste селест" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Celeste</span><span class="shrink-0 text-xs text-muted">~13 год</span>
 								</li>
-								<li role="option" data-value="dying-light-the-beast" data-title="Dying Light: The Beast" data-hours="19" data-cover="assets/images/games/dying-light-the-beast.webp" data-aliases="dying light the beast dl даїнг лайт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/dying-light-the-beast-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="1903340" data-title="Clair Obscur: Expedition 33" data-hours="45" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg" data-aliases="clair obscur expedition 33 експедиція 33 клер обскур" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Clair Obscur: Expedition 33</span><span class="shrink-0 text-xs text-muted">~45 год</span>
+								</li>
+								<li role="option" data-value="268910" data-title="Cuphead" data-hours="14" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/header.jpg" data-aliases="cuphead капхед" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Cuphead</span><span class="shrink-0 text-xs text-muted">~14 год</span>
+								</li>
+								<li role="option" data-value="1091500" data-title="Cyberpunk 2077" data-hours="62" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" data-aliases="cyberpunk 2077 кіберпанк" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Cyberpunk 2077</span><span class="shrink-0 text-xs text-muted">~62 год</span>
+								</li>
+								<li role="option" data-value="3008130" data-title="Dying Light: The Beast" data-hours="19" data-cover="assets/images/games/dying-light-the-beast.webp" data-aliases="dying light the beast dl даїнг лайт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/dying-light-the-beast-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
 									<span class="flex-auto">Dying Light: The Beast</span><span class="shrink-0 text-xs text-muted">~19 год</span>
 								</li>
-								<li role="option" data-value="resident-evil-4" data-title="Resident Evil 4" data-hours="16" data-cover="assets/images/games/resident-evil-4-remake.webp" data-aliases="resident evil 4 re4 re 4 резидент" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
-									<img src="assets/images/games/resident-evil-4-remake-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 object-cover">
+								<li role="option" data-value="1245620" data-title="ELDEN RING" data-hours="100" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" data-aliases="elden ring елден рінг ельден" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">ELDEN RING</span><span class="shrink-0 text-xs text-muted">~100 год</span>
+								</li>
+								<li role="option" data-value="1551360" data-title="Forza Horizon 5" data-hours="40" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg" data-aliases="forza horizon 5 форза fh5" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Forza Horizon 5</span><span class="shrink-0 text-xs text-muted">~40 год</span>
+								</li>
+								<li role="option" data-value="2322010" data-title="God of War Ragnarök" data-hours="26" data-cover="assets/images/games/god-of-war-ragnarok.webp" data-aliases="god of war ragnarok gow бог війни" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/god-of-war-ragnarok-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">God of War Ragnarök</span><span class="shrink-0 text-xs text-muted">~26 год</span>
+								</li>
+								<li role="option" data-value="3240220" data-title="Grand Theft Auto V" data-hours="31" data-cover="assets/images/games/grand-theft-auto-5.webp" data-aliases="grand theft auto v gta 5 gta v гта" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/grand-theft-auto-5-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Grand Theft Auto V</span><span class="shrink-0 text-xs text-muted">~31 год</span>
+								</li>
+								<li role="option" data-value="1145360" data-title="Hades" data-hours="48" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg" data-aliases="hades гадес хейдес" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Hades</span><span class="shrink-0 text-xs text-muted">~48 год</span>
+								</li>
+								<li role="option" data-value="1145350" data-title="Hades II" data-hours="55" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg" data-aliases="hades 2 hades ii гадес 2" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Hades II</span><span class="shrink-0 text-xs text-muted">~55 год</span>
+								</li>
+								<li role="option" data-value="367520" data-title="Hollow Knight" data-hours="41" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg" data-aliases="hollow knight холлоу найт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Hollow Knight</span><span class="shrink-0 text-xs text-muted">~41 год</span>
+								</li>
+								<li role="option" data-value="1426210" data-title="It Takes Two" data-hours="16" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg" data-aliases="it takes two іт тейкс ту ітт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">It Takes Two</span><span class="shrink-0 text-xs text-muted">~16 год</span>
+								</li>
+								<li role="option" data-value="550" data-title="Left 4 Dead 2" data-hours="19" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg" data-aliases="left 4 dead 2 l4d2 лефт фо дед" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Left 4 Dead 2</span><span class="shrink-0 text-xs text-muted">~19 год</span>
+								</li>
+								<li role="option" data-value="1262560" data-title="Need for Speed: Most Wanted" data-hours="20" data-cover="assets/images/games/need-for-speed-most-wanted.webp" data-aliases="need for speed most wanted nfs mw" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/need-for-speed-most-wanted-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Need for Speed: Most Wanted</span><span class="shrink-0 text-xs text-muted">~20 год</span>
+								</li>
+								<li role="option" data-value="728880" data-title="Overcooked! 2" data-hours="13" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/header.jpg" data-aliases="overcooked 2 оверкукд" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Overcooked! 2</span><span class="shrink-0 text-xs text-muted">~13 год</span>
+								</li>
+								<li role="option" data-value="620" data-title="Portal 2" data-hours="13" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg" data-aliases="portal 2 портал" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Portal 2</span><span class="shrink-0 text-xs text-muted">~13 год</span>
+								</li>
+								<li role="option" data-value="1174180" data-title="Red Dead Redemption 2" data-hours="80" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" data-aliases="red dead redemption 2 rdr2 рдр ред дед" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Red Dead Redemption 2</span><span class="shrink-0 text-xs text-muted">~80 год</span>
+								</li>
+								<li role="option" data-value="2050650" data-title="Resident Evil 4" data-hours="16" data-cover="assets/images/games/resident-evil-4-remake.webp" data-aliases="resident evil 4 re4 re 4 резидент" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/resident-evil-4-remake-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
 									<span class="flex-auto">Resident Evil 4</span><span class="shrink-0 text-xs text-muted">~16 год</span>
 								</li>
+								<li role="option" data-value="646570" data-title="Slay the Spire" data-hours="30" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg" data-aliases="slay the spire слей зе спайр" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Slay the Spire</span><span class="shrink-0 text-xs text-muted">~30 год</span>
+								</li>
+								<li role="option" data-value="2001120" data-title="Split Fiction" data-hours="17" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg" data-aliases="split fiction спліт фікшн" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Split Fiction</span><span class="shrink-0 text-xs text-muted">~17 год</span>
+								</li>
+								<li role="option" data-value="413150" data-title="Stardew Valley" data-hours="95" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" data-aliases="stardew valley стардью ферма" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Stardew Valley</span><span class="shrink-0 text-xs text-muted">~95 год</span>
+								</li>
+								<li role="option" data-value="1332010" data-title="Stray" data-hours="7" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/header.jpg" data-aliases="stray стрей кіт" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Stray</span><span class="shrink-0 text-xs text-muted">~7 год</span>
+								</li>
+								<li role="option" data-value="105600" data-title="Terraria" data-hours="100" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg" data-aliases="terraria террарія" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Terraria</span><span class="shrink-0 text-xs text-muted">~100 год</span>
+								</li>
+								<li role="option" data-value="292030" data-title="The Witcher 3: Wild Hunt" data-hours="52" data-cover="assets/images/games/the-witcher-3-wild-hunt.webp" data-aliases="the witcher 3 wild hunt відьмак дикий гін ведьмак witcher" aria-selected="true" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="assets/images/games/the-witcher-3-wild-hunt-thumb.webp" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">The Witcher 3: Wild Hunt</span><span class="shrink-0 text-xs text-muted">~52 год</span>
+								</li>
+								<li role="option" data-value="892970" data-title="Valheim" data-hours="75" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/header.jpg" data-aliases="valheim вальхейм" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Valheim</span><span class="shrink-0 text-xs text-muted">~75 год</span>
+								</li>
+								<li role="option" data-value="228380" data-title="Wreckfest" data-hours="30" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/228380/header.jpg" data-aliases="wreckfest рекфест" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/228380/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">Wreckfest</span><span class="shrink-0 text-xs text-muted">~30 год</span>
+								</li>
+								<li role="option" data-value="268500" data-title="XCOM 2" data-hours="45" data-cover="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268500/header.jpg" data-aliases="xcom 2 ікском" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft">
+									<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268500/capsule_sm_120.jpg" alt="" width="46" height="22" loading="lazy" decoding="async" class="h-[22px] w-[46px] shrink-0 bg-raised object-cover">
+									<span class="flex-auto">XCOM 2</span><span class="shrink-0 text-xs text-muted">~45 год</span>
+								</li>
+								<!-- playtime:end -->
 								<li data-pt="game-empty" class="hidden px-3 py-2 text-sm leading-5 text-muted">Нічого не знайдено — обери «Інша гра» нижче</li>
 								<li role="option" data-value="custom" data-title="Інша гра" data-aliases="інша своя інше other custom" aria-selected="false" class="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 text-sm leading-5 text-ink aria-selected:text-brand-soft border-t border-line-soft">
 									<span class="flex size-[22px] w-[46px] shrink-0 items-center justify-center text-base text-brand-soft" aria-hidden="true">+</span>
@@ -313,7 +563,7 @@
 								</li>
 								</ul>
 							</div>
-							<p class="text-xs leading-[18px] text-muted">Тривалість — основний сюжет за даними HowLongToBeat.</p>
+							<p class="text-xs leading-[18px] text-muted">Тривалість — сюжет і додаткові завдання (Main + Extras), орієнтовно за HowLongToBeat. Онлайн-ігор без фіналу (CS2, Dota 2…) у списку немає.</p>
 						</div>
 
 						<!-- 1а. Тривалість своєї гри (показується лише для «Інша гра») -->
@@ -447,5 +697,7 @@
 	<script src="js/plugins.js"></script>
 	<!-- ЛР11: віджет «Коли я пройду гру?» (Vanilla JS) -->
 	<script src="js/widget.js"></script>
+	<!-- Картки «спливають» і нахиляються під курсором -->
+	<script src="js/motion.js"></script>
 </body>
 </html>
