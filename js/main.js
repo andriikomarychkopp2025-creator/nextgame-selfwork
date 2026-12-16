@@ -150,7 +150,7 @@ if (quizForm) {
 	});
 }
 
-// ===== Вікно «Детальніше» (каталог): трейлер YouTube і посилання на Steam =====
+// ===== Вікно «Детальніше» (каталог, результати квізу): трейлер YouTube, оцінки й посилання на магазини =====
 const gameDialog = document.getElementById("game-dialog");
 
 if (gameDialog) {
@@ -251,8 +251,11 @@ if (gameDialog) {
 		gameDialog.showModal();
 	};
 
-	document.querySelectorAll("[data-game-dialog]").forEach((button) => {
-		button.addEventListener("click", () => openGameDialog(button));
+	// Один обробник на всю сторінку: кнопки є і в готових картках каталогу,
+	// і в картках результатів, які js/quiz.js малює вже після цього скрипта
+	document.addEventListener("click", (event) => {
+		const button = event.target.closest("[data-game-dialog]");
+		if (button) openGameDialog(button);
 	});
 
 	gameDialog.querySelectorAll("[data-dialog-close]").forEach((button) => {

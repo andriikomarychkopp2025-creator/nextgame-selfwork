@@ -1,7 +1,8 @@
 /* NextGame — генерує розмітку з єдиної бази js/games-data.js:
    - картки каталогу в catalog.html;
    - слайдер «Популярні ігри» на головній (12 ігор з найбільшою кількістю відгуків у Steam);
-   - список ігор калькулятора «Коли я пройду гру?» на головній (усі ігри, що мають фінал).
+   - список ігор калькулятора «Коли я пройду гру?» на головній (усі ігри, що мають фінал);
+   - вікно «Трейлер і оцінки» на сторінках результатів — копія вікна з catalog.html, щоб не було двох версій.
    Запуск: npm run build:catalog (перед npm run build:css, бо Tailwind шукає класи і в цій розмітці).
    Картки — звичайний HTML між мітками <!-- games:start --> і <!-- games:end -->: їх бачать
    пошуковики й скрінрідери навіть без JavaScript, а js/catalog.js лише фільтрує й гортає сторінки. */
@@ -140,3 +141,15 @@ for (const file of ["about.html", "how-it-works.html"]) {
 	const updated = page.replace(/(data-games-total[^>]*>)\d+/g, `$1${total}`).replace(/(data-count=")\d+("[^>]*data-games-total)/g, `$1${total}$2`);
 	if (updated !== page) fs.writeFileSync(target, updated);
 }
+
+// ===== Вікно «Трейлер і оцінки» на сторінках результатів =====
+const dialogFrom = html.indexOf('<dialog id="game-dialog"');
+const dialogTo = html.indexOf("</dialog>", dialogFrom) + "</dialog>".length;
+if (dialogFrom < 0) throw new Error("У catalog.html немає <dialog id=\"game-dialog\">");
+const dialogMarkup = "\t\t" + html.slice(dialogFrom, dialogTo);
+for (const file of ["results.html", "no-match.html"]) {
+	const target = path.join(ROOT, file);
+	const page = fs.readFileSync(target, "utf8");
+	fs.writeFileSync(target, fillBetween(page, "game-dialog", dialogMarkup, file));
+}
+console.log("results.html, no-match.html: вікно «Трейлер і оцінки»");

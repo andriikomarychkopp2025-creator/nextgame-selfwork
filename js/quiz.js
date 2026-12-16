@@ -207,8 +207,20 @@
 		return subs.length ? `Також у ${subs.join(", ")}` : "Звичайна ціна в Steam";
 	};
 
+	// Магазини, де є гра: Steam — завжди, Epic і PlayStation Store — якщо гра там продається (js/games-data.js)
+	const STORE_COLS = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3" }; // повні назви класів — для Tailwind
+	const storesOf = (game) =>
+		[
+			{ name: "Steam", full: "Steam", url: `https://store.steampowered.com/app/${game.id}/` },
+			game.ratings.epic && { name: "Epic", full: "Epic Games Store", url: `https://store.epicgames.com/p/${game.ratings.epic.slug}` },
+			game.ratings.playstation && { name: "PS Store", full: "PlayStation Store", url: `https://store.playstation.com/en-us/product/${game.ratings.playstation.id}` },
+		].filter(Boolean);
+	const storeButton = (store) =>
+		`<a href="${store.url}" target="_blank" rel="noopener noreferrer" class="group/store inline-flex min-h-12 items-center justify-center gap-1.5 border border-brand bg-surface px-2 py-3 text-sm font-semibold leading-5 text-brand-soft transition duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright motion-reduce:transition-none">${store.name}<span class="sr-only"> — відкрити в ${store.full} (нова вкладка)</span><svg class="size-3.5 shrink-0 transition-transform duration-200 group-hover/store:-translate-y-0.5 group-hover/store:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`;
+
 	const card = ({ game, match }, heading) => {
 		const title = escapeHtml(game.title);
+		const shops = storesOf(game);
 		const lines = reasons(game, answers)
 			.map(({ ok, text }) => `<li>${ok ? '<span class="text-accent-bright" aria-hidden="true">✓</span>' : '<span class="text-muted" aria-hidden="true">–</span>'} <span class="sr-only">${ok ? "Плюс: " : "Мінус: "}</span>${escapeHtml(text)}</li>`)
 			.join("");
@@ -238,8 +250,14 @@
 					<ul class="flex flex-col gap-0.5 text-sm leading-[22px] text-muted">${lines}</ul>
 				</div>
 				<div class="mt-auto flex flex-col gap-3">
-					<a href="https://store.steampowered.com/app/${game.id}/" target="_blank" rel="noopener noreferrer" class="flex min-h-12 items-center justify-center border border-brand bg-surface px-[18px] py-3 text-sm font-semibold leading-5 text-brand-soft transition-colors duration-200 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Відкрити в Steam<span class="sr-only"> (відкриється в новій вкладці)</span></a>
-					<a href="catalog.html#game-${game.id}" class="inline-flex min-h-11 items-center justify-center text-sm leading-[17px] text-muted underline underline-offset-[3px] transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Трейлер і оцінки<span class="sr-only"> гри ${title}</span></a>
+					<div class="flex flex-col gap-2">
+						<p class="text-xs font-semibold uppercase leading-4 tracking-[0.08em] text-muted">Купити в магазині</p>
+						<div class="grid ${STORE_COLS[shops.length]} gap-2">${shops.map(storeButton).join("")}</div>
+					</div>
+					<button type="button" data-game-dialog data-steam="${game.id}" aria-haspopup="dialog" class="group inline-flex min-h-12 items-center justify-center gap-2 border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft hover:text-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
+						<svg class="size-4 shrink-0 transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+						Трейлер і оцінки<span class="sr-only"> гри ${title}</span>
+					</button>
 				</div>
 			</div>
 		</article></div>`;
