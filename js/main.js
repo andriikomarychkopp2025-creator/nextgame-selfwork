@@ -124,14 +124,29 @@ if (quizForm) {
 		if (saved[input.name]) input.checked = saved[input.name].includes(input.value);
 	});
 
-	// Зберігаємо кожну зміну вибору
-	quizForm.addEventListener("change", () => {
+	// Зберігаємо відповіді цього кроку (за кожної зміни і перед переходом далі)
+	const saveStep = () => {
 		const answers = loadAnswers();
 		const names = new Set([...quizForm.querySelectorAll("input[name]")].map((input) => input.name));
 		names.forEach((name) => {
 			answers[name] = [...quizForm.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
 		});
 		saveAnswers(answers);
+		return answers;
+	};
+	quizForm.addEventListener("change", saveStep);
+
+	quizForm.addEventListener("submit", () => {
+		const answers = saveStep();
+		// Крок 2: якщо обрано лише PvP, крок «Тривалість» пропускаємо — у матчів немає «проходження»
+		const genres = answers["ng-genre"];
+		const isGenreStep = Boolean(quizForm.querySelector('input[name="ng-genre"]'));
+		if (isGenreStep && genres && genres.length === 1 && genres[0] === "pvp") {
+			answers["ng-length"] = ["any"];
+			saveAnswers(answers);
+			quizForm.action = "quiz-4.html";
+		}
+		// Підбір рахує js/quiz.js на results.html з цих збережених відповідей
 	});
 }
 
@@ -151,7 +166,7 @@ if (gameDialog) {
 	const ratingsDate = gameDialog.querySelector("[data-dialog-ratings-date]");
 	let lastOpener = null;
 
-	// ===== Оцінки гравців у трьох магазинах (дані — js/ratings.js) =====
+	// ===== Оцінки гравців у трьох магазинах (дані — js/games-data.js) =====
 	// Українські форми множини: 1 відгук, 2 відгуки, 5 відгуків
 	const plural = (n, [one, few, many]) => {
 		const mod10 = n % 10;
@@ -166,7 +181,8 @@ if (gameDialog) {
 		if (!rating) {
 			return `<li class="flex flex-col gap-1 border border-line bg-page p-3">
 				<p class="text-xs font-semibold uppercase leading-[15px] tracking-wide text-muted">${store}</p>
-				<p class="text-sm leading-5 text-muted">Немає в цьому магазині</p>
+				<p class="text-sm leading-5 text-muted">${link ? "Магазин ще не показує оцінку гравців" : "Немає в цьому магазині"}</p>
+				${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-semibold leading-5 text-brand-soft transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Сторінка гри<span class="sr-only"> у ${store} (відкриється в новій вкладці)</span><span aria-hidden="true">↗</span></a>` : ""}
 			</li>`;
 		}
 		return `<li class="flex flex-col gap-1 border border-line bg-page p-3">
@@ -180,70 +196,63 @@ if (gameDialog) {
 
 	const stars = (score) => `<p class="text-2xl font-bold leading-8 text-ink">${score.toLocaleString("uk-UA")} <span class="text-warning" aria-hidden="true">★</span><span class="text-sm font-normal text-muted"> з 5</span></p>`;
 
-	const renderRatings = (steamId) => {
-		const data = typeof GAME_RATINGS !== "undefined" ? GAME_RATINGS[steamId] : null;
-		if (!data) {
-			ratingsList.closest("section").classList.add("hidden");
-			return;
-		}
-		ratingsList.closest("section").classList.remove("hidden");
-		ratingsDate.textContent = `Дані магазинів станом на ${GAME_RATINGS_DATE}`;
+	const epicUrl = (epic) => `https://store.epicgames.com/p/${epic.slug}`;
+	const playstationUrl = (playstation) => `https://store.playstation.com/en-us/product/${playstation.id}`;
 
-		const { steam, epic, playstation } = data;
+	const renderRatings = (game) => {
+		ratingsDate.textContent = "Дані магазинів станом на грудень 2026";
+		const { steam, epic, playstation } = game.ratings;
 		ratingsList.innerHTML = [
 			ratingCard("Steam", steam && `
 				<p class="text-2xl font-bold leading-8 text-ink">${steam.percent}%<span class="text-sm font-normal text-muted"> схвальних</span></p>
 				<p class="text-[13px] leading-5 text-accent-bright">${steam.label}</p>
 				<p class="text-xs leading-[15px] text-muted">${formatNumber(steam.count)} ${plural(steam.count, ["відгук", "відгуки", "відгуків"])} англійською</p>`,
-				`https://store.steampowered.com/app/${steamId}/#app_reviews_hash`),
-			ratingCard("Epic Games Store", epic && `
+				`https://store.steampowered.com/app/${game.id}/#app_reviews_hash`),
+			ratingCard("Epic Games Store", epic?.score && `
 				${stars(epic.score)}
 				<p class="text-xs leading-[15px] text-muted">Оцінка гравців Epic</p>`,
-				epic && `https://store.epicgames.com/p/${epic.slug}`),
+				epic && epicUrl(epic)),
 			ratingCard("PlayStation Store", playstation && `
 				${stars(playstation.score)}
 				<p class="text-xs leading-[15px] text-muted">${formatNumber(playstation.count)} ${plural(playstation.count, ["оцінка", "оцінки", "оцінок"])}</p>`,
-				playstation && `https://store.playstation.com/en-us/product/${playstation.id}`),
+				playstation && playstationUrl(playstation)),
 		].join("");
 	};
 
+	// Вікно відкривається кнопкою «Детальніше» на картці; усі дані — з js/games-data.js за Steam App ID
+	const openGameDialog = (button) => {
+		const game = typeof NEXTGAME_GAME_BY_ID !== "undefined" ? NEXTGAME_GAME_BY_ID[button.dataset.steam] : null;
+		if (!game) return;
+		lastOpener = button;
+		dialogTitle.textContent = game.title;
+		dialogMeta.textContent = [game.platformLabel, game.modeLabel, game.genreLabel, game.hours ? `~${game.hours} год` : "без фіналу"].join(" · ");
+		dialogPrice.textContent = game.free ? "Безкоштовно" : `${game.price.toLocaleString("uk-UA")} ₴`;
+		steamLink.href = `https://store.steampowered.com/app/${game.id}/`;
+		dialogSource.textContent = `Офіційний трейлер з YouTube-каналу ${game.videoSource}`;
+		renderRatings(game);
+
+		// Кнопки Epic і PlayStation Store: якщо гри в магазині немає — ховаємо кнопку
+		const { epic, playstation } = game.ratings;
+		epicLink.classList.toggle("hidden", !epic);
+		if (epic) epicLink.href = epicUrl(epic);
+		playstationLink.classList.toggle("hidden", !playstation);
+		if (playstation) playstationLink.href = playstationUrl(playstation);
+
+		// iframe створюємо лише під час відкриття, щоб сторінка каталогу не вантажила десятки плеєрів
+		const frame = document.createElement("iframe");
+		frame.src = `https://www.youtube-nocookie.com/embed/${game.video}`;
+		frame.title = `Офіційний трейлер гри ${game.title} на YouTube`;
+		frame.loading = "lazy";
+		frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+		frame.referrerPolicy = "strict-origin-when-cross-origin";
+		frame.className = "size-full border-0";
+		videoBox.replaceChildren(frame);
+
+		gameDialog.showModal();
+	};
+
 	document.querySelectorAll("[data-game-dialog]").forEach((button) => {
-		button.addEventListener("click", () => {
-			const { title, video, steam, source } = button.dataset;
-			lastOpener = button;
-			dialogTitle.textContent = title;
-
-			// Платформи, режим, жанр і тривалість та ціну беремо з тієї ж картки
-			const card = button.closest("article");
-			const tags = [...card.querySelectorAll("li")].map((item) => item.textContent.trim());
-			const [genre, price] = [...card.querySelectorAll("p")].map((item) => item.textContent.trim());
-			dialogMeta.textContent = [...tags, genre].join(" · ");
-			dialogPrice.textContent = price;
-			steamLink.href = `https://store.steampowered.com/app/${steam}/`;
-			dialogSource.textContent = `Офіційний трейлер з YouTube-каналу ${source}`;
-			renderRatings(steam);
-
-			// Кнопки Epic і PlayStation Store: адреси з js/ratings.js, якщо гри в магазині немає — ховаємо кнопку
-			const stores = typeof GAME_RATINGS !== "undefined" ? GAME_RATINGS[steam] : null;
-			const epic = stores?.epic;
-			const playstation = stores?.playstation;
-			epicLink.classList.toggle("hidden", !epic);
-			if (epic) epicLink.href = `https://store.epicgames.com/p/${epic.slug}`;
-			playstationLink.classList.toggle("hidden", !playstation);
-			if (playstation) playstationLink.href = `https://store.playstation.com/en-us/product/${playstation.id}`;
-
-			// iframe створюємо лише під час відкриття, щоб сторінка каталогу не вантажила 6 плеєрів
-			const frame = document.createElement("iframe");
-			frame.src = `https://www.youtube-nocookie.com/embed/${video}`;
-			frame.title = `Офіційний трейлер гри ${title} на YouTube`;
-			frame.loading = "lazy";
-			frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
-			frame.referrerPolicy = "strict-origin-when-cross-origin";
-			frame.className = "size-full border-0";
-			videoBox.replaceChildren(frame);
-
-			gameDialog.showModal();
-		});
+		button.addEventListener("click", () => openGameDialog(button));
 	});
 
 	gameDialog.querySelectorAll("[data-dialog-close]").forEach((button) => {

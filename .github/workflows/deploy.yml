@@ -47,12 +47,15 @@ jobs:
       - name: Встановити залежності
         run: npm ci
 
-      - name: Зібрати Tailwind CSS
-        run: npm run build:css
+      - name: Зібрати каталог і Tailwind CSS
+        run: npm run build
 
-      # Якщо хтось змінив класи в HTML, але не перезібрав css/tailwind.css, деплой зупиниться тут
-      - name: Перевірити, що css/tailwind.css актуальний
-        run: git diff --exit-code css/tailwind.css
+      # Якщо хтось змінив js/games-data.js чи класи в HTML, але не перезібрав каталог або CSS, деплой зупиниться тут
+      - name: Перевірити, що catalog.html і css/tailwind.css актуальні
+        run: git diff --exit-code catalog.html css/tailwind.css
+
+      - name: Перевірити синтаксис JavaScript
+        run: for f in js/*.js scripts/*.js; do node --check "$f"; done
 
       - name: Перевірити, що vercel.json — коректний JSON
         run: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
@@ -99,6 +102,7 @@ jobs:
           urls: |
             ${{ env.SITE_URL }}/
             ${{ env.SITE_URL }}/catalog.html
+            ${{ env.SITE_URL }}/results.html
           configPath: ./lighthouserc.json
           uploadArtifacts: true          # HTML-звіти — в Artifacts цього запуску
           temporaryPublicStorage: true   # посилання на звіт — у логах кроку

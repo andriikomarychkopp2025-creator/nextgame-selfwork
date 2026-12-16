@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (typeof Typed !== "undefined" && searchInput && !reduceMotion) {
 		const defaultPlaceholder = searchInput.placeholder; // «Назва гри»
 		const titles = Array.from(document.querySelectorAll("[data-game-dialog]"))
-			.map((button) => button.dataset.title)
+			.map((button) => button.closest("article")?.querySelector("h3")?.textContent.trim())
 			.filter(Boolean);
 
 		if (titles.length > 0) {

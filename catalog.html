@@ -22,6 +22,8 @@
 	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
+	<!-- Обкладинки більшості ігор — банери зі Steam CDN: з'єднання відкриваємо заздалегідь -->
+	<link rel="preconnect" href="https://shared.akamai.steamstatic.com">
 	<link rel="stylesheet" href="css/style.css">
 	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
 	<link rel="stylesheet" href="css/tailwind.css">
@@ -109,16 +111,22 @@
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="platform" value="playstation" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">PlayStation</label>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="platform" value="xbox" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Xbox</label>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="platform" value="switch" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Nintendo Switch</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="platform" value="handheld" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Портативні ПК (Steam Deck)</label>
 					</div>
 					<div role="group" aria-labelledby="ng-f2" class="flex flex-col gap-2.5 pb-5 border-b border-line">
 						<h3 id="ng-f2" class="text-base leading-[19px] font-semibold text-ink">Жанр</h3>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="action" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Екшн</label>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="rpg" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">RPG</label>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="adventure" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Пригоди</label>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="racing" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Перегони</label>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="horror" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Хорор</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="shooter" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Шутери</label>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="strategy" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Стратегії</label>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="indie" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Інді</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="sim" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Симулятори</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="puzzle" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Головоломки</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="racing-sport" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Гонки та спорт</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="horror" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Хорори</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="platformer" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Платформери</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="roguelike" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Roguelike</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="genre" value="pvp" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">PvP / онлайн-змагання</label>
 					</div>
 					<div role="group" aria-labelledby="ng-f3" class="flex flex-col gap-2.5 pb-5 border-b border-line">
 						<h3 id="ng-f3" class="text-base leading-[19px] font-semibold text-ink">Режим гри</h3>
@@ -128,10 +136,11 @@
 					</div>
 					<div role="group" aria-labelledby="ng-f4" class="flex flex-col gap-2.5 pb-5 border-b border-line">
 						<h3 id="ng-f4" class="text-base leading-[19px] font-semibold text-ink">Час проходження</h3>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="short" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">До 5 годин</label>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="medium" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">5–15 годин</label>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="long" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">15–40 годин</label>
-						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="epic" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Понад 40 годин</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="short" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">До 10 годин</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="medium" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">10–30 годин</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="long" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">30–75 годин</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="epic" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Понад 75 годин</label>
+						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="length" value="endless" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Без фіналу (онлайн, пісочниці)</label>
 					</div>
 					<div role="group" aria-labelledby="ng-f5" class="flex flex-col gap-2.5 pb-5 border-b border-line">
 						<h3 id="ng-f5" class="text-base leading-[19px] font-semibold text-ink">Кросплей</h3>
@@ -170,7 +179,7 @@
 			<section id="catalog-results" aria-label="Результати" tabindex="-1" class="min-w-0 flex flex-col gap-6 focus:outline-none">
 				<div class="flex flex-wrap items-center justify-between gap-3">
 					<div class="flex flex-col gap-1.5">
-						<h2 id="catalog-count" class="text-xl leading-6 font-semibold text-ink">Знайдено 6</h2>
+						<h2 id="catalog-count" class="text-xl leading-6 font-semibold text-ink">Знайдено 43</h2>
 						<span class="text-[13px] leading-4 text-muted">Тривалість — основний сюжет за HowLongToBeat</span>
 					</div>
 					<div class="relative">
@@ -199,8 +208,10 @@
 				<!-- Озвучує кількість знайдених ігор для скрінрідерів -->
 				<p id="catalog-status" class="sr-only" aria-live="polite"></p>
 				<div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-6">
-					<article data-game="2322010" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/god-of-war-ragnarok.webp" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+					<!-- Картки генерує scripts/build-catalog.js з js/games-data.js (npm run build:catalog) — не редагувати вручну -->
+					<!-- games:start -->
+					<article id="game-2322010" data-game="2322010" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="assets/images/games/god-of-war-ragnarok.webp" alt="Обкладинка гри God of War Ragnarök" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">God of War Ragnarök</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -208,12 +219,12 @@
 								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
 							</ul>
 							<p class="text-[13px] leading-[19.5px] text-muted">Екшн-пригода · ~26 год</p>
-							<p class="text-base font-semibold leading-[19px] text-ink">1 699 ₴</p>
-							<button type="button" data-game-dialog data-title="God of War Ragnarök" data-video="dIQGI36BxDE" data-steam="2322010" data-source="PlayStation" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про God of War Ragnarök</span></button>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 699 ₴</p>
+							<button type="button" data-game-dialog data-steam="2322010" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про God of War Ragnarök</span></button>
 						</div>
 					</article>
-					<article data-game="1262560" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/need-for-speed-most-wanted.webp" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+					<article id="game-1262560" data-game="1262560" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="assets/images/games/need-for-speed-most-wanted.webp" alt="Обкладинка гри Need for Speed: Most Wanted" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Need for Speed: Most Wanted</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -222,11 +233,11 @@
 							</ul>
 							<p class="text-[13px] leading-[19.5px] text-muted">Перегони · ~20 год</p>
 							<p class="text-base font-semibold leading-[19px] text-ink">699 ₴</p>
-							<button type="button" data-game-dialog data-title="Need for Speed: Most Wanted" data-video="DEmRkNnCvLU" data-steam="1262560" data-source="Electronic Arts" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Need for Speed: Most Wanted</span></button>
+							<button type="button" data-game-dialog data-steam="1262560" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Need for Speed: Most Wanted</span></button>
 						</div>
 					</article>
-					<article data-game="3240220" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/grand-theft-auto-5.webp" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+					<article id="game-3240220" data-game="3240220" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="assets/images/games/grand-theft-auto-5.webp" alt="Обкладинка гри Grand Theft Auto V" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Grand Theft Auto V</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -234,12 +245,12 @@
 								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · GTA Online</li>
 							</ul>
 							<p class="text-[13px] leading-[19.5px] text-muted">Екшн у відкритому світі · ~31 год</p>
-							<p class="text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
-							<button type="button" data-game-dialog data-title="Grand Theft Auto V" data-video="QkkoHAzjnUs" data-steam="3240220" data-source="Rockstar Games" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Grand Theft Auto V</span></button>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
+							<button type="button" data-game-dialog data-steam="3240220" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Grand Theft Auto V</span></button>
 						</div>
 					</article>
-					<article data-game="2050650" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/resident-evil-4-remake.webp" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+					<article id="game-2050650" data-game="2050650" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="assets/images/games/resident-evil-4-remake.webp" alt="Обкладинка гри Resident Evil 4" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Resident Evil 4</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -247,12 +258,12 @@
 								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
 							</ul>
 							<p class="text-[13px] leading-[19.5px] text-muted">Хорор на виживання · ~16 год</p>
-							<p class="text-base font-semibold leading-[19px] text-ink">1 200 ₴</p>
-							<button type="button" data-game-dialog data-title="Resident Evil 4" data-video="Yj9UeZzp12o" data-steam="2050650" data-source="Resident Evil (Capcom)" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Resident Evil 4</span></button>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 200 ₴</p>
+							<button type="button" data-game-dialog data-steam="2050650" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Resident Evil 4</span></button>
 						</div>
 					</article>
-					<article data-game="3008130" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/dying-light-the-beast.webp" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+					<article id="game-3008130" data-game="3008130" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="assets/images/games/dying-light-the-beast.webp" alt="Обкладинка гри Dying Light: The Beast" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">Dying Light: The Beast</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -260,12 +271,12 @@
 								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 4</li>
 							</ul>
 							<p class="text-[13px] leading-[19.5px] text-muted">Зомбі-екшн · ~19 год</p>
-							<p class="text-base font-semibold leading-[19px] text-ink">1 599 ₴</p>
-							<button type="button" data-game-dialog data-title="Dying Light: The Beast" data-video="qsqBCs7o5go" data-steam="3008130" data-source="Dying Light (Techland)" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Dying Light: The Beast</span></button>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 599 ₴</p>
+							<button type="button" data-game-dialog data-steam="3008130" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Dying Light: The Beast</span></button>
 						</div>
 					</article>
-					<article data-game="292030" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
-						<img src="assets/images/games/the-witcher-3-wild-hunt.webp" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" class="aspect-[460/215] w-full border-b border-line object-cover">
+					<article id="game-292030" data-game="292030" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="assets/images/games/the-witcher-3-wild-hunt.webp" alt="Обкладинка гри The Witcher 3: Wild Hunt" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
 						<div class="flex flex-auto flex-col items-start gap-3 p-4">
 							<h3 class="text-xl font-semibold leading-[26px] text-ink">The Witcher 3: Wild Hunt</h3>
 							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
@@ -273,10 +284,492 @@
 								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
 							</ul>
 							<p class="text-[13px] leading-[19.5px] text-muted">RPG · ~52 год</p>
-							<p class="text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
-							<button type="button" data-game-dialog data-title="The Witcher 3: Wild Hunt" data-video="c0i88t0Kacs" data-steam="292030" data-source="The Witcher (CD PROJEKT RED)" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про The Witcher 3: Wild Hunt</span></button>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 349 ₴</p>
+							<button type="button" data-game-dialog data-steam="292030" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про The Witcher 3: Wild Hunt</span></button>
 						</div>
 					</article>
+					<article id="game-1426210" data-game="1426210" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg" alt="Обкладинка гри It Takes Two" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">It Takes Two</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Лише кооператив на двох</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативна пригода · ~16 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">999 ₴</p>
+							<button type="button" data-game-dialog data-steam="1426210" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про It Takes Two</span></button>
+						</div>
+					</article>
+					<article id="game-2001120" data-game="2001120" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg" alt="Обкладинка гри Split Fiction" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Split Fiction</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series · Switch 2</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Лише кооператив на двох</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативна пригода · ~17 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 299 ₴</p>
+							<button type="button" data-game-dialog data-steam="2001120" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Split Fiction</span></button>
+						</div>
+					</article>
+					<article id="game-620" data-game="620" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg" alt="Обкладинка гри Portal 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Portal 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · Xbox 360 · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп на двох</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Головоломка · ~13 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">240 ₴</p>
+							<button type="button" data-game-dialog data-steam="620" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Portal 2</span></button>
+						</div>
+					</article>
+					<article id="game-1086940" data-game="1086940" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" alt="Обкладинка гри Baldur&#39;s Gate 3" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Baldur&#39;s Gate 3</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Тактична RPG · ~105 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">899 ₴</p>
+							<button type="button" data-game-dialog data-steam="1086940" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Baldur&#39;s Gate 3</span></button>
+						</div>
+					</article>
+					<article id="game-1245620" data-game="1245620" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="Обкладинка гри ELDEN RING" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">ELDEN RING</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Онлайн-кооп до 3</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Екшн-RPG у відкритому світі · ~100 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 799 ₴</p>
+							<button type="button" data-game-dialog data-steam="1245620" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про ELDEN RING</span></button>
+						</div>
+					</article>
+					<article id="game-1091500" data-game="1091500" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" alt="Обкладинка гри Cyberpunk 2077" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Cyberpunk 2077</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series · Switch 2</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">RPG у відкритому світі · ~62 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 399 ₴</p>
+							<button type="button" data-game-dialog data-steam="1091500" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Cyberpunk 2077</span></button>
+						</div>
+					</article>
+					<article id="game-1174180" data-game="1174180" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="Обкладинка гри Red Dead Redemption 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Red Dead Redemption 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox One</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Red Dead Online</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Вестерн у відкритому світі · ~80 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">2 599 ₴</p>
+							<button type="button" data-game-dialog data-steam="1174180" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Red Dead Redemption 2</span></button>
+						</div>
+					</article>
+					<article id="game-1145360" data-game="1145360" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg" alt="Обкладинка гри Hades" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Hades</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Екшн-roguelike · ~48 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">515 ₴</p>
+							<button type="button" data-game-dialog data-steam="1145360" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Hades</span></button>
+						</div>
+					</article>
+					<article id="game-1145350" data-game="1145350" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/header.jpg" alt="Обкладинка гри Hades II" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Hades II</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Екшн-roguelike · ~55 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">460 ₴</p>
+							<button type="button" data-game-dialog data-steam="1145350" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Hades II</span></button>
+						</div>
+					</article>
+					<article id="game-367520" data-game="367520" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg" alt="Обкладинка гри Hollow Knight" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Hollow Knight</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Метроїдванія · ~41 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">325 ₴</p>
+							<button type="button" data-game-dialog data-steam="367520" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Hollow Knight</span></button>
+						</div>
+					</article>
+					<article id="game-504230" data-game="504230" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" alt="Обкладинка гри Celeste" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Celeste</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Платформер · ~13 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">389 ₴</p>
+							<button type="button" data-game-dialog data-steam="504230" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Celeste</span></button>
+						</div>
+					</article>
+					<article id="game-268910" data-game="268910" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/header.jpg" alt="Обкладинка гри Cuphead" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Cuphead</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп на двох</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Платформер із босами · ~14 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">279 ₴</p>
+							<button type="button" data-game-dialog data-steam="268910" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Cuphead</span></button>
+						</div>
+					</article>
+					<article id="game-413150" data-game="413150" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" alt="Обкладинка гри Stardew Valley" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Stardew Valley</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 8</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Фермерський симулятор · ~95 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">229 ₴</p>
+							<button type="button" data-game-dialog data-steam="413150" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Stardew Valley</span></button>
+						</div>
+					</article>
+					<article id="game-105600" data-game="105600" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg" alt="Обкладинка гри Terraria" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Terraria</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 8</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">2D-пісочниця з виживанням · ~100 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">225 ₴</p>
+							<button type="button" data-game-dialog data-steam="105600" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Terraria</span></button>
+						</div>
+					</article>
+					<article id="game-892970" data-game="892970" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/header.jpg" alt="Обкладинка гри Valheim" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Valheim</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 10</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Виживання у світі вікінгів · ~75 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">600 ₴</p>
+							<button type="button" data-game-dialog data-steam="892970" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Valheim</span></button>
+						</div>
+					</article>
+					<article id="game-548430" data-game="548430" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/header.jpg" alt="Обкладинка гри Deep Rock Galactic" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Deep Rock Galactic</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний шутер · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">509 ₴</p>
+							<button type="button" data-game-dialog data-steam="548430" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Deep Rock Galactic</span></button>
+						</div>
+					</article>
+					<article id="game-550" data-game="550" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg" alt="Обкладинка гри Left 4 Dead 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Left 4 Dead 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · Xbox 360</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Кооп до 4 · Версус 4 на 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний зомбі-шутер · ~19 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">240 ₴</p>
+							<button type="button" data-game-dialog data-steam="550" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Left 4 Dead 2</span></button>
+						</div>
+					</article>
+					<article id="game-739630" data-game="739630" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg" alt="Обкладинка гри Phasmophobia" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Phasmophobia</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний хорор · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">389 ₴</p>
+							<button type="button" data-game-dialog data-steam="739630" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Phasmophobia</span></button>
+						</div>
+					</article>
+					<article id="game-1966720" data-game="1966720" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg" alt="Обкладинка гри Lethal Company" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Lethal Company</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Кооп до 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний хорор · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">225 ₴</p>
+							<button type="button" data-game-dialog data-steam="1966720" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Lethal Company</span></button>
+						</div>
+					</article>
+					<article id="game-945360" data-game="945360" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg" alt="Обкладинка гри Among Us" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Among Us</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Онлайн від 4 до 15 гравців</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Соціальна дедукція · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">100 ₴</p>
+							<button type="button" data-game-dialog data-steam="945360" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Among Us</span></button>
+						</div>
+					</article>
+					<article id="game-728880" data-game="728880" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/header.jpg" alt="Обкладинка гри Overcooked! 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Overcooked! 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативна кухня · ~13 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">419 ₴</p>
+							<button type="button" data-game-dialog data-steam="728880" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Overcooked! 2</span></button>
+						</div>
+					</article>
+					<article id="game-730" data-game="730" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" alt="Обкладинка гри Counter-Strike 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Counter-Strike 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Онлайн 5 на 5</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Командний шутер · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+							<button type="button" data-game-dialog data-steam="730" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Counter-Strike 2</span></button>
+						</div>
+					</article>
+					<article id="game-570" data-game="570" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg" alt="Обкладинка гри Dota 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Dota 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Онлайн 5 на 5</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">MOBA · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+							<button type="button" data-game-dialog data-steam="570" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Dota 2</span></button>
+						</div>
+					</article>
+					<article id="game-1172470" data-game="1172470" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg" alt="Обкладинка гри Apex Legends" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Apex Legends</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Онлайн: дуо та тріо</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Королівська битва · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+							<button type="button" data-game-dialog data-steam="1172470" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Apex Legends</span></button>
+						</div>
+					</article>
+					<article id="game-2767030" data-game="2767030" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/header.jpg" alt="Обкладинка гри Marvel Rivals" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Marvel Rivals</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Онлайн 6 на 6</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Командний геройський шутер · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">Безкоштовно</p>
+							<button type="button" data-game-dialog data-steam="2767030" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Marvel Rivals</span></button>
+						</div>
+					</article>
+					<article id="game-553850" data-game="553850" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg" alt="Обкладинка гри HELLDIVERS 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">HELLDIVERS 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Кооп до 4</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Кооперативний шутер · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 199 ₴</p>
+							<button type="button" data-game-dialog data-steam="553850" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про HELLDIVERS 2</span></button>
+						</div>
+					</article>
+					<article id="game-1551360" data-game="1551360" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg" alt="Обкладинка гри Forza Horizon 5" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Forza Horizon 5</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Онлайн</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Перегони у відкритому світі · ~40 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 199 ₴</p>
+							<button type="button" data-game-dialog data-steam="1551360" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Forza Horizon 5</span></button>
+						</div>
+					</article>
+					<article id="game-227300" data-game="227300" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/header.jpg" alt="Обкладинка гри Euro Truck Simulator 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Euro Truck Simulator 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Конвой до 8</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Симулятор водія вантажівки · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">400 ₴</p>
+							<button type="button" data-game-dialog data-steam="227300" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Euro Truck Simulator 2</span></button>
+						</div>
+					</article>
+					<article id="game-289070" data-game="289070" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg" alt="Обкладинка гри Sid Meier&#39;s Civilization VI" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Sid Meier&#39;s Civilization VI</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Онлайн</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Покрокова стратегія · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">525 ₴</p>
+							<button type="button" data-game-dialog data-steam="289070" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Sid Meier&#39;s Civilization VI</span></button>
+						</div>
+					</article>
+					<article id="game-268500" data-game="268500" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268500/header.jpg" alt="Обкладинка гри XCOM 2" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">XCOM 2</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Тактична стратегія · ~45 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">679 ₴</p>
+							<button type="button" data-game-dialog data-steam="268500" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про XCOM 2</span></button>
+						</div>
+					</article>
+					<article id="game-646570" data-game="646570" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg" alt="Обкладинка гри Slay the Spire" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Slay the Spire</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Карткова roguelike-стратегія · ~30 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">499 ₴</p>
+							<button type="button" data-game-dialog data-steam="646570" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Slay the Spire</span></button>
+						</div>
+					</article>
+					<article id="game-2379780" data-game="2379780" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg" alt="Обкладинка гри Balatro" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Balatro</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Покерний roguelike · ~30 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">325 ₴</p>
+							<button type="button" data-game-dialog data-steam="2379780" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Balatro</span></button>
+						</div>
+					</article>
+					<article id="game-1903340" data-game="1903340" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg" alt="Обкладинка гри Clair Obscur: Expedition 33" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Clair Obscur: Expedition 33</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS5 · Xbox Series</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Покрокова RPG · ~45 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">1 799 ₴</p>
+							<button type="button" data-game-dialog data-steam="1903340" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Clair Obscur: Expedition 33</span></button>
+						</div>
+					</article>
+					<article id="game-736260" data-game="736260" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/header.jpg" alt="Обкладинка гри Baba Is You" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Baba Is You</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Логічна головоломка · ~30 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">229 ₴</p>
+							<button type="button" data-game-dialog data-steam="736260" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Baba Is You</span></button>
+						</div>
+					</article>
+					<article id="game-1332010" data-game="1332010" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/header.jpg" alt="Обкладинка гри Stray" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Stray</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Пригода за кота · ~7 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">579 ₴</p>
+							<button type="button" data-game-dialog data-steam="1332010" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Stray</span></button>
+						</div>
+					</article>
+					<article id="game-228380" data-game="228380" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/228380/header.jpg" alt="Обкладинка гри Wreckfest" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Wreckfest</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · PS5 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Соло · Онлайн до 24</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Перегони на виживання · ~30 год</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">519 ₴</p>
+							<button type="button" data-game-dialog data-steam="228380" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Wreckfest</span></button>
+						</div>
+					</article>
+					<article id="game-431240" data-game="431240" class="flex flex-col border border-line bg-surface transition-colors duration-200 hover:border-brand-soft hidden">
+						<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg" alt="Обкладинка гри Golf With Your Friends" width="460" height="215" loading="lazy" decoding="async" class="aspect-[460/215] w-full border-b border-line bg-raised object-cover">
+						<div class="flex flex-auto flex-col items-start gap-3 p-4">
+							<h3 class="text-xl font-semibold leading-[26px] text-ink">Golf With Your Friends</h3>
+							<ul aria-label="Платформи та режим гри" class="flex flex-col items-start gap-1.5">
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">PC · PS4 · Xbox · Switch</li>
+								<li class="border border-line bg-raised px-1.5 py-1 text-xs leading-[15px] text-muted">Онлайн до 12</li>
+							</ul>
+							<p class="text-[13px] leading-[19.5px] text-muted">Міні-гольф для компанії · без фіналу</p>
+							<p class="text-base font-semibold leading-[19px] text-ink">229 ₴</p>
+							<button type="button" data-game-dialog data-steam="431240" aria-haspopup="dialog" class="mt-auto inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше<span class="sr-only"> про Golf With Your Friends</span></button>
+						</div>
+					</article>
+					<!-- games:end -->
 				</div>
 				<div id="catalog-empty" class="hidden flex-col items-start gap-3 border border-line bg-surface p-6">
 					<p class="text-base font-semibold leading-6 text-ink">Нічого не знайдено</p>
@@ -284,11 +777,12 @@
 					<button type="button" data-catalog-reset class="inline-flex min-h-11 items-center border border-line bg-page px-[18px] text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Скинути пошук і фільтри</button>
 				</div>
 				<nav aria-label="Сторінки каталогу" class="flex flex-wrap items-center justify-between gap-3">
-					<span id="catalog-shown" class="text-sm leading-[17px] text-muted">Показано 1–6 з 6</span>
-					<div class="flex items-center gap-3">
-						<button type="button" disabled class="inline-flex min-h-11 items-center bg-transparent border-0 text-sm leading-[17px] text-muted cursor-not-allowed hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">← Назад</button>
-						<span aria-current="page" class="inline-flex items-center justify-center w-10 h-10 bg-brand text-sm leading-[17px] text-white">1</span>
-						<button type="button" disabled class="inline-flex min-h-11 items-center bg-transparent border-0 text-sm leading-[17px] text-muted cursor-not-allowed hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Далі →</button>
+					<span id="catalog-shown" class="text-sm leading-[17px] text-muted">Показано 1–12 з 43</span>
+					<!-- Сторінки по 12 ігор: кнопки керує js/catalog.js -->
+					<div class="flex flex-wrap items-center gap-2">
+						<button type="button" id="catalog-prev" disabled class="inline-flex min-h-11 items-center bg-transparent border-0 px-2 text-sm leading-[17px] text-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">← Назад</button>
+						<div id="catalog-pages" class="flex items-center gap-2"></div>
+						<button type="button" id="catalog-next" class="inline-flex min-h-11 items-center bg-transparent border-0 px-2 text-sm leading-[17px] text-muted hover:text-ink disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Далі →</button>
 					</div>
 				</nav>
 				<p><a href="quiz-1.html" class="inline-flex min-h-11 items-center rounded-sm text-sm leading-[21px] text-brand-soft underline-offset-4 transition-colors duration-200 hover:text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Не знайшов потрібну гру? Спробуй підбір за 60 секунд — алгоритм врахує твій час, платформи й бюджет.</a></p>
@@ -296,13 +790,13 @@
 		</div>
 
 		<!-- ===== МЕДІА: вікно «Детальніше» — офіційний трейлер YouTube і посилання на Steam ===== -->
-		<!-- Кнопка картки передає у вікно назву (data-title), ID відео YouTube (data-video) і Steam App ID (data-steam) -->
+		<!-- Кнопка картки передає у вікно Steam App ID (data-steam); назву, трейлер, ціну й оцінки js/main.js бере з js/games-data.js -->
 		<dialog id="game-dialog" aria-labelledby="game-dialog-title" class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto border border-line bg-surface p-0 text-ink backdrop:bg-chrome/80">
 			<div class="flex flex-col gap-4 p-4 sm:gap-5 sm:p-6">
 				<div class="flex items-start justify-between gap-4">
 					<div class="flex min-w-0 flex-col gap-2">
 						<h2 id="game-dialog-title" class="text-2xl font-semibold leading-8">Детальніше про гру</h2>
-						<!-- Коротко про гру: дані беруться з картки, на яку натиснули -->
+						<!-- Коротко про гру: дані з js/games-data.js -->
 						<p data-dialog-meta class="text-[13px] leading-[19.5px] text-muted"></p>
 						<p data-dialog-price class="text-base font-semibold leading-[19px] text-ink"></p>
 					</div>
@@ -315,7 +809,7 @@
 					<div data-dialog-video class="aspect-[var(--media-ratio)] w-full overflow-hidden border border-line bg-chrome"></div>
 					<figcaption data-dialog-source class="text-[13px] leading-[19.5px] text-muted"></figcaption>
 				</figure>
-				<!-- Оцінки гравців у Steam, Epic Games Store і PlayStation Store: картки заповнює js/main.js даними з js/ratings.js -->
+				<!-- Оцінки гравців у Steam, Epic Games Store і PlayStation Store: картки заповнює js/main.js даними з js/games-data.js -->
 				<section aria-labelledby="game-dialog-ratings-title" class="flex flex-col gap-3">
 					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 						<h3 id="game-dialog-ratings-title" class="text-base font-semibold leading-[19px] text-ink">Оцінки гравців</h3>
@@ -323,7 +817,7 @@
 					</div>
 					<ul data-dialog-ratings class="grid grid-cols-1 gap-3 sm:grid-cols-3"></ul>
 				</section>
-				<!-- Кнопки магазинів: посилання на Epic і PlayStation Store бере js/main.js з js/ratings.js; якщо гри в магазині немає, кнопку приховано -->
+				<!-- Кнопки магазинів: посилання на Epic і PlayStation Store бере js/main.js з js/games-data.js; якщо гри в магазині немає, кнопку приховано -->
 				<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
 					<button type="button" data-dialog-close class="inline-flex min-h-12 items-center justify-center border border-line bg-page px-[18px] py-3 text-sm font-semibold leading-5 text-ink transition-colors duration-200 hover:border-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Закрити</button>
 					<a data-dialog-epic href="https://store.epicgames.com/" target="_blank" rel="noopener noreferrer" class="group inline-flex min-h-12 items-center justify-center gap-2 bg-primary shadow-lg shadow-primary/30 px-[18px] py-3 text-sm font-semibold leading-5 text-white transition duration-200 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/40 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">
@@ -377,7 +871,7 @@
 		</div>
 	</footer>
 
-	<script src="js/ratings.js"></script>
+	<script src="js/games-data.js"></script>
 	<script src="js/main.js"></script>
 	<!-- Пошук, фільтри й сортування каталогу -->
 	<script src="js/catalog.js"></script>

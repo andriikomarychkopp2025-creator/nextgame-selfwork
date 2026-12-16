@@ -8,8 +8,8 @@
 const themeColor = (name) => `rgb(var(--ng-${name}) / <alpha-value>)`;
 
 const nextGameConfig = {
-	// Де шукати класи: усі сторінки і скрипти, що вставляють розмітку (catalog.js, ratings.js, widget.js)
-	content: ["./*.html", "./js/**/*.js"],
+	// Де шукати класи: усі сторінки і скрипти, що вставляють розмітку (catalog.js, quiz.js, widget.js, scripts/build-catalog.js)
+	content: ["./*.html", "./js/**/*.js", "./scripts/**/*.js"],
 	theme: {
 		extend: {
 			colors: {
