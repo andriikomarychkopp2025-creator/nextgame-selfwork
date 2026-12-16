@@ -22,6 +22,7 @@
 	<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<!-- Тема (темна/світла): ставиться до першого малювання, щоб не було спалаху -->
 	<script src="js/theme.js"></script>
+	<link rel="preconnect" href="https://shared.akamai.steamstatic.com">
 	<link rel="stylesheet" href="css/style.css">
 	<!-- ЛР12: Tailwind зібрано Tailwind CLI (npm run build:css) замість Play CDN; підключено останнім, як раніше вставляв Play CDN -->
 	<link rel="stylesheet" href="css/tailwind.css">
@@ -85,102 +86,45 @@
 	</header>
 
 	<!-- ===== Основний вміст ===== -->
-	<main id="main" tabindex="-1" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto px-6 pt-10 md:pt-14 pb-10 md:pb-16 flex flex-col gap-8">
+	<main id="main" tabindex="-1" data-quiz-page="no-match" class="focus:outline-none w-full max-w-[1248px] flex-1 mx-auto px-6 pt-10 md:pt-14 pb-10 md:pb-16 flex flex-col gap-8">
 		<section class="flex flex-col items-start gap-4">
 			<nav aria-label="Шлях" class="text-[13px] leading-4 text-muted"><a href="quiz-1.html" class="text-muted hover:text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Підібрати гру</a> / Результати</nav>
 			<h1 class="text-[32px] leading-10 sm:text-[44px] sm:leading-[52px] font-semibold text-ink">Точного збігу не знайшлося</h1>
 			<p class="text-lg leading-[27px] text-muted">Одна з відповідей занадто звужує вибір. Підказуємо, що змінити, і показуємо найближчі варіанти.</p>
 		</section>
-		<section aria-labelledby="ng-ctx" class="flex flex-col gap-4 p-6 bg-surface border border-line rounded-lg">
+		<!-- Квіз ще не пройдено (немає відповідей) — показує js/quiz.js -->
+		<section data-quiz-empty class="hidden flex-col items-start gap-4 p-6 bg-surface border border-line">
+			<h2 class="text-xl leading-6 font-semibold text-ink">Спершу дай відповіді на 6 питань</h2>
+			<p class="text-base leading-6 text-muted">Добірка будується з твоїх відповідей: кількість гравців, жанри, тривалість, поріг входження, платформа й бюджет.</p>
+			<a href="quiz-1.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-primary text-sm leading-5 font-semibold text-white hover:bg-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Пройти квіз</a>
+		</section>
+		<section aria-labelledby="ng-ctx" data-quiz-content class="flex flex-col gap-4 p-6 bg-surface border border-line rounded-lg">
 			<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 				<h2 id="ng-ctx" class="text-base leading-[19px] font-semibold text-ink">Твої відповіді · що звужує вибір</h2>
 				<a href="quiz-1.html" class="inline-flex min-h-11 items-center text-sm leading-[17px] text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Змінити відповіді</a>
 			</div>
-			<ul class="flex flex-wrap gap-2 text-[13px] leading-4 text-ink">
-				<li class="py-1.5 px-2.5 bg-raised border border-line rounded">Компанія 3–5</li>
-				<li class="py-1.5 px-2.5 bg-raised border border-line rounded">RPG</li>
-				<li class="py-1.5 px-2.5 bg-raised border border-danger rounded text-danger">До 10 годин</li>
-				<li class="py-1.5 px-2.5 bg-raised border border-line rounded">Хардкор</li>
-				<li class="py-1.5 px-2.5 bg-raised border border-line rounded">PC</li>
-				<li class="py-1.5 px-2.5 bg-raised border border-line rounded">До 500 ₴</li>
-			</ul>
+			<!-- Чипи відповідей заповнює js/quiz.js; відповідь, що звужує вибір, підсвічено -->
+			<ul data-quiz-answers class="flex flex-wrap gap-2 text-[13px] leading-4 text-ink"></ul>
 		</section>
-		<section aria-labelledby="ng-fix" class="flex flex-wrap items-start gap-x-8 gap-y-6 p-4 sm:p-8 bg-surface border-l-4 border-warning rounded-lg">
+		<section aria-labelledby="ng-fix" data-quiz-content class="flex flex-wrap items-start gap-x-8 gap-y-6 p-4 sm:p-8 bg-surface border-l-4 border-warning rounded-lg">
 			<div class="flex-[0_0_176px] flex flex-col gap-2"> <span class="text-[64px] leading-[64px] font-semibold text-warning">0</span> <span class="text-base leading-[19px] font-semibold text-muted">точних збігів</span> </div>
 			<div class="flex-[1_1_480px] min-w-0 flex flex-col items-start gap-5">
-				<h2 id="ng-fix" class="text-2xl leading-[34px] font-semibold text-ink">Зміни тривалість з «До 10 годин» на «≈ 20 годин» — і знайдеться 7 ігор, що підходять за всіма іншими відповідями.</h2>
-				<div class="flex flex-wrap items-center gap-x-6 gap-y-3"> <a href="results.html" class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-page border border-line rounded-md text-sm leading-5 font-semibold text-ink hover:border-brand-soft transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Показати 7 ігор</a> <a href="quiz-1.html" class="inline-flex min-h-11 items-center text-sm leading-[17px] text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Змінити відповіді</a> </div>
-				<p class="text-[13px] leading-5 text-muted">Решта відповідей — гравці, жанр, поріг входження, платформа й вартість — залишаться без змін.</p>
+				<h2 id="ng-fix" data-nm-fix aria-live="polite" class="text-2xl leading-[34px] font-semibold text-ink">Шукаємо, що змінити…</h2>
+				<noscript><p class="text-base leading-6 text-muted">Підбір рахується в браузері — увімкни JavaScript або переглянь <a href="catalog.html" class="text-brand-soft underline">каталог ігор</a>.</p></noscript>
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-3"> <a href="results.html" data-nm-apply class="inline-flex items-center justify-center min-h-12 py-3 px-[18px] bg-page border border-line rounded-md text-sm leading-5 font-semibold text-ink hover:border-brand-soft transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Показати ігри</a> <a href="quiz-1.html" class="inline-flex min-h-11 items-center text-sm leading-[17px] text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Змінити відповіді</a> </div>
+				<p class="text-[13px] leading-5 text-muted">Решта відповідей залишаться без змін.</p>
 			</div>
 		</section>
-		<section aria-labelledby="ng-near" class="flex flex-col gap-6">
+		<section aria-labelledby="ng-near" data-quiz-content data-nm-near class="flex flex-col gap-6">
 			<div class="flex flex-col gap-3">
 				<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 					<h2 id="ng-near" class="text-2xl leading-[29px] font-semibold text-ink">Найближчі варіанти</h2>
-					<span class="text-sm leading-[17px] text-muted">Match 72–84% · без одного фільтра</span>
+					<span data-nm-range class="text-sm leading-[17px] text-muted"></span>
 				</div>
-				<p class="text-base leading-6 text-muted">Ці ігри підходять за всіма відповідями, крім тривалості: вони трохи довші, ніж ти обрав.</p>
+				<p class="text-base leading-6 text-muted">Ці ігри підходять, якщо змінити одну відповідь, як підказано вище.</p>
 			</div>
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-				<article class="flex flex-col bg-surface border border-line rounded-lg overflow-hidden">
-					<div class="flex items-center justify-between py-4 px-5 bg-raised"> <span class="text-sm leading-[17px] font-semibold text-muted">Близький збіг</span> <span class="text-[32px] leading-[39px] font-semibold text-accent-bright">84%</span> </div>
-					<div class="relative h-[164px] flex items-center justify-center bg-chrome border-t border-line border-b overflow-hidden"> <svg width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100" class="absolute inset-0"><path d="M0 0L100 100M100 0L0 100" fill="none" class="stroke-line" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg> <span class="relative p-2 bg-raised rounded text-[13px] leading-4 text-muted">Обкладинка гри</span> </div>
-					<div class="flex-auto flex flex-col gap-4 p-5">
-						<h3 class="text-xl leading-[26px] font-semibold text-ink">Remnant: From the Ashes</h3>
-						<div class="flex flex-wrap gap-1.5 text-[13px] leading-4 text-ink"> <span class="py-1.5 px-2.5 bg-raised border border-line rounded">PC · PS · Xbox</span> <span class="py-1.5 px-2.5 bg-raised border border-line rounded">Кооп до 3</span> </div>
-						<p class="text-[13px] leading-[21px] text-muted">Екшн-RPG · складні бої в дусі soulslike<br>≈ 26 год (Main + Extras) · хардкорний поріг входження</p>
-						<div class="flex items-center justify-between gap-3"> <span class="text-lg leading-[22px] font-semibold text-ink">[Ціна] ₴</span> <span class="text-[13px] leading-4 text-muted">[Знижка / передплата]</span> </div>
-						<div class="min-h-[145px] flex flex-col gap-2 pt-4 border-t border-line">
-							<h4 class="text-base leading-[19px] font-semibold text-ink">Чому саме ця гра</h4>
-							<ul class="flex flex-col gap-0.5 text-sm leading-[22px] text-muted">
-								<li><span class="text-accent-bright">✓</span> Кооп для компанії до 3 гравців</li>
-								<li><span class="text-accent-bright">✓</span> RPG з хардкорними боями, є на PC</li>
-								<li><span class="text-danger">–</span> ≈ 26 год замість «до 10»</li>
-							</ul>
-						</div>
-						<div class="mt-auto flex flex-col gap-3"> <a href="#" class="flex items-center justify-center min-h-12 py-3 px-[18px] bg-page border border-line rounded-md text-sm leading-5 font-semibold text-ink hover:border-brand-soft transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Відкрити в магазині</a> <a href="#" class="inline-flex min-h-11 items-center text-sm leading-[17px] text-center text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше про гру</a> </div>
-					</div>
-				</article>
-				<article class="flex flex-col bg-surface border border-line rounded-lg overflow-hidden">
-					<div class="flex items-center justify-between py-4 px-5 bg-raised"> <span class="text-sm leading-[17px] font-semibold text-muted">Близький збіг</span> <span class="text-[32px] leading-[39px] font-semibold text-accent-bright">79%</span> </div>
-					<div class="relative h-[164px] flex items-center justify-center bg-chrome border-t border-line border-b overflow-hidden"> <svg width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100" class="absolute inset-0"><path d="M0 0L100 100M100 0L0 100" fill="none" class="stroke-line" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg> <span class="relative p-2 bg-raised rounded text-[13px] leading-4 text-muted">Обкладинка гри</span> </div>
-					<div class="flex-auto flex flex-col gap-4 p-5">
-						<h3 class="text-xl leading-[26px] font-semibold text-ink">Remnant II</h3>
-						<div class="flex flex-wrap gap-1.5 text-[13px] leading-4 text-ink"> <span class="py-1.5 px-2.5 bg-raised border border-line rounded">PC · PS5 · Xbox</span> <span class="py-1.5 px-2.5 bg-raised border border-line rounded">Кооп до 3</span> </div>
-						<p class="text-[13px] leading-[21px] text-muted">Екшн-RPG · складні бої та прокачка класів<br>≈ 30 год (Main + Extras) · хардкорний поріг входження</p>
-						<div class="flex items-center justify-between gap-3"> <span class="text-lg leading-[22px] font-semibold text-ink">[Ціна] ₴</span> <span class="text-[13px] leading-4 text-muted">[Знижка / передплата]</span> </div>
-						<div class="min-h-[145px] flex flex-col gap-2 pt-4 border-t border-line">
-							<h4 class="text-base leading-[19px] font-semibold text-ink">Чому саме ця гра</h4>
-							<ul class="flex flex-col gap-0.5 text-sm leading-[22px] text-muted">
-								<li><span class="text-accent-bright">✓</span> Кооп для компанії до 3 гравців</li>
-								<li><span class="text-accent-bright">✓</span> RPG з хардкорними боями, є на PC</li>
-								<li><span class="text-danger">–</span> ≈ 30 год замість «до 10»</li>
-							</ul>
-						</div>
-						<div class="mt-auto flex flex-col gap-3"> <a href="#" class="flex items-center justify-center min-h-12 py-3 px-[18px] bg-page border border-line rounded-md text-sm leading-5 font-semibold text-ink hover:border-brand-soft transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Відкрити в магазині</a> <a href="#" class="inline-flex min-h-11 items-center text-sm leading-[17px] text-center text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше про гру</a> </div>
-					</div>
-				</article>
-				<article class="flex flex-col bg-surface border border-line rounded-lg overflow-hidden">
-					<div class="flex items-center justify-between py-4 px-5 bg-raised"> <span class="text-sm leading-[17px] font-semibold text-muted">Близький збіг</span> <span class="text-[32px] leading-[39px] font-semibold text-accent-bright">72%</span> </div>
-					<div class="relative h-[164px] flex items-center justify-center bg-chrome border-t border-line border-b overflow-hidden"> <svg width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100" class="absolute inset-0"><path d="M0 0L100 100M100 0L0 100" fill="none" class="stroke-line" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg> <span class="relative p-2 bg-raised rounded text-[13px] leading-4 text-muted">Обкладинка гри</span> </div>
-					<div class="flex-auto flex flex-col gap-4 p-5">
-						<h3 class="text-xl leading-[26px] font-semibold text-ink">Risk of Rain 2</h3>
-						<div class="flex flex-wrap gap-1.5 text-[13px] leading-4 text-ink"> <span class="py-1.5 px-2.5 bg-raised border border-line rounded">PC · PS · Xbox · Switch</span> <span class="py-1.5 px-2.5 bg-raised border border-line rounded">Кооп до 4</span> </div>
-						<p class="text-[13px] leading-[21px] text-muted">Roguelike-екшн з прокачкою за забіг<br>≈ 20 год (Main + Extras) · хардкорний поріг входження</p>
-						<div class="flex items-center justify-between gap-3"> <span class="text-lg leading-[22px] font-semibold text-ink">[Ціна] ₴</span> <span class="text-[13px] leading-4 text-muted">[Знижка / передплата]</span> </div>
-						<div class="min-h-[145px] flex flex-col gap-2 pt-4 border-t border-line">
-							<h4 class="text-base leading-[19px] font-semibold text-ink">Чому саме ця гра</h4>
-							<ul class="flex flex-col gap-0.5 text-sm leading-[22px] text-muted">
-								<li><span class="text-accent-bright">✓</span> Кооп для компанії до 4 гравців</li>
-								<li><span class="text-accent-bright">✓</span> Хардкорна складність, є на PC</li>
-								<li><span class="text-danger">–</span> Не класична RPG, довша за 10 год</li>
-							</ul>
-						</div>
-						<div class="mt-auto flex flex-col gap-3"> <a href="#" class="flex items-center justify-center min-h-12 py-3 px-[18px] bg-page border border-line rounded-md text-sm leading-5 font-semibold text-ink hover:border-brand-soft transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Відкрити в магазині</a> <a href="#" class="inline-flex min-h-11 items-center text-sm leading-[17px] text-center text-brand-soft underline underline-offset-[3px] hover:text-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Детальніше про гру</a> </div>
-					</div>
-				</article>
-			</div>
-			<p class="text-[13px] leading-5 text-muted">Демо-дані: кількість ігор, Match %, тривалість і причини збігу — приклад для макета. Ціни й передплати позначено як [заглушки].</p>
+			<!-- Картки будує js/quiz.js -->
+			<div data-nm-cards class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 		</section>
 		<section class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pt-2">
 			<p class="text-base leading-[19px] text-muted">Хочеш обрати сам? Відкрий каталог із фільтрами.</p>
@@ -223,5 +167,8 @@
 	</footer>
 
 	<script src="js/main.js"></script>
+	<!-- Підбір: база ігор і алгоритм Match % -->
+	<script src="js/games-data.js"></script>
+	<script src="js/quiz.js"></script>
 </body>
 </html>
