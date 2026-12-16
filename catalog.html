@@ -99,7 +99,7 @@
 		</form>
 		<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[264px_minmax(0,1fr)]">
 			<aside aria-label="Фільтри">
-				<!-- Фільтри працюють одразу при зміні (js/catalog.js); кнопка «Застосувати» — перехід до результатів -->
+				<!-- Фільтри працюють одразу при зміні (js/catalog.js), окрема кнопка не потрібна -->
 				<form id="catalog-filters" class="flex flex-col gap-5 p-5 bg-surface border border-line">
 					<div class="flex items-center justify-between gap-3">
 						<h2 class="text-xl leading-6 font-semibold text-ink">Фільтри</h2>
@@ -173,7 +173,6 @@
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="steam" value="positive" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Схвальні</label>
 						<label class="flex min-h-6 cursor-pointer items-center gap-2.5 text-sm leading-5 text-muted"><input type="checkbox" name="steam" value="any" class="size-4 shrink-0 cursor-pointer appearance-none border border-line bg-raised checked:bg-brand checked:shadow-[inset_0_0_0_3px_rgb(var(--ng-raised))]">Будь-які</label>
 					</div>
-					<button type="submit" class="self-start min-h-12 py-3 px-[18px] bg-primary border border-primary text-sm leading-5 font-semibold text-white cursor-pointer hover:bg-brand transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright">Застосувати фільтри</button>
 				</form>
 			</aside>
 			<section id="catalog-results" aria-label="Результати" tabindex="-1" class="min-w-0 flex flex-col gap-6 focus:outline-none">

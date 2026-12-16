@@ -241,10 +241,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 	filters.addEventListener("reset", () => setTimeout(() => update())); // після того, як браузер очистить поля
 	filters.addEventListener("submit", (event) => {
-		event.preventDefault();
+		event.preventDefault(); // Enter у полі ціни не перезавантажує сторінку
 		update();
-		results.focus(); // «Застосувати фільтри» переводить до результатів (зручно на телефоні)
-		results.scrollIntoView({ behavior: "smooth", block: "start" });
 	});
 	searchInput.addEventListener("input", () => update());
 	searchForm.addEventListener("submit", (event) => {
