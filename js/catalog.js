@@ -3,8 +3,8 @@
    між групами — «І» (PC і RPG). Фільтри застосовуються одразу при зміні. */
 
 // ===== Дані ігор =====
-// Спільна база js/games-data.js (NEXTGAME_GAME_BY_ID): ключ — Steam App ID (data-game на картці).
-// Самі картки в catalog.html генерує scripts/build-catalog.js з тієї ж бази.
+// База ігор — data/data.json; її завантажує js/data.js (fetch + async/await), ключ — Steam App ID (data-game на картці).
+// Самі картки в catalog.html генерує scripts/build-catalog.js з того самого data.json, тож без JS їх теж видно.
 const CATALOG_PAGE_SIZE = 12; // ігор на сторінці (те саме число в scripts/build-catalog.js)
 
 // Підсумок Steam → значення фільтра «Відгуки в Steam»
@@ -28,7 +28,7 @@ const lengthGroup = (hours) => {
 const normalize = (text) =>
 	text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 	const grid = document.getElementById("catalog-grid");
 	const filters = document.getElementById("catalog-filters");
 	const searchForm = document.getElementById("catalog-search");
@@ -43,6 +43,22 @@ document.addEventListener("DOMContentLoaded", () => {
 	const results = document.getElementById("catalog-results");
 	const sortMenu = document.getElementById("sort-menu");
 
+	// Чекаємо базу ігор. Якщо вона не завантажилась, картки (готовий HTML) лишаються на сторінці,
+	// а фільтри й пошук вимикаємо і пояснюємо чому
+	let gamesById;
+	try {
+		({ byId: gamesById } = await NextGameData.load());
+	} catch (error) {
+		const errorBox = document.getElementById("catalog-error");
+		if (errorBox) {
+			errorBox.textContent = `${error.message} Поки що пошук і фільтри не працюють, але всі ігри видно нижче.`;
+			errorBox.classList.remove("hidden");
+		}
+		filters.querySelectorAll("input, select, button").forEach((control) => { control.disabled = true; });
+		searchInput.disabled = true;
+		return;
+	}
+
 	const cards = [...grid.querySelectorAll("article[data-game]")];
 	const originalOrder = [...cards];
 	let sortMode = "relevance";
@@ -56,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		"Найдовші": "hours-desc",
 	};
 
-	const gameOf = (card) => NEXTGAME_GAME_BY_ID[card.dataset.game];
+	const gameOf = (card) => gamesById[card.dataset.game];
 	const steamLevel = (card) => STEAM_LEVEL[gameOf(card)?.ratings?.steam?.label] || null;
 	const pagesBox = document.getElementById("catalog-pages");
 	const prevButton = document.getElementById("catalog-prev");
@@ -268,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	// Посилання «Детальніше про гру» зі сторінки результатів квізу: catalog.html#game-<id>
 	// відкриває сторінку з цією грою і саме вікно «Детальніше» (його логіка — у js/main.js)
 	const target = location.hash.match(/^#game-(\d+)$/);
-	if (target && NEXTGAME_GAME_BY_ID[target[1]]) {
+	if (target && gamesById[target[1]]) {
 		const card = document.getElementById(`game-${target[1]}`);
 		const index = sortCards().filter((item) => matches(item, readFilters())).indexOf(card);
 		if (index >= 0) {

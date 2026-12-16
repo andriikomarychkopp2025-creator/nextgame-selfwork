@@ -1,4 +1,4 @@
-# ЛР12: CI/CD для NextGame.
+# CI/CD для NextGame (ЛР12, самостійна робота).
 # Кожен push і pull request у main → перевірка збірки (CI).
 # Push у main → продакшн-деплой на Vercel (CD) → Lighthouse по живому сайту.
 #
@@ -28,7 +28,7 @@ env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
   # Постійна адреса сайту (якщо Vercel дасть проєкту інший домен — змінити тут)
-  SITE_URL: https://nextgame-lab12.vercel.app
+  SITE_URL: https://nextgame-selfwork.vercel.app
 
 jobs:
   build:
@@ -51,7 +51,7 @@ jobs:
       - name: Зібрати каталог і Tailwind CSS
         run: npm run build:site
 
-      # Якщо хтось змінив js/games-data.js чи класи в HTML, але не перезібрав каталог або CSS, деплой зупиниться тут
+      # Якщо хтось змінив data/data.json чи класи в HTML, але не перезібрав каталог або CSS, деплой зупиниться тут
       - name: Перевірити, що catalog.html і css/tailwind.css актуальні
         run: git diff --exit-code catalog.html css/tailwind.css
 
@@ -104,6 +104,7 @@ jobs:
             ${{ env.SITE_URL }}/
             ${{ env.SITE_URL }}/catalog.html
             ${{ env.SITE_URL }}/results.html
+            ${{ env.SITE_URL }}/contact.html
           configPath: ./lighthouserc.json
           uploadArtifacts: true          # HTML-звіти — в Artifacts цього запуску
           temporaryPublicStorage: true   # посилання на звіт — у логах кроку

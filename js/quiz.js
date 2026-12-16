@@ -1,6 +1,6 @@
 /* NextGame — підбір ігор за відповідями квізу (results.html і no-match.html).
    Відповіді збирає js/main.js у sessionStorage («nextgame-quiz») на кроках quiz-1…quiz-6,
-   ігри — зі спільної бази js/games-data.js.
+   ігри — з data/data.json (завантажує js/data.js через fetch + async/await).
 
    Як рахується Match %:
    1. Жорсткі умови — гра має їх виконати, інакше вона не підходить узагалі:
@@ -11,11 +11,26 @@
    «Точний збіг» — гра, що виконала всі жорсткі умови й набрала щонайменше MIN_MATCH балів.
    Якщо точних збігів немає, no-match.html підказує, яку одну відповідь змінити, щоб вони з'явились. */
 
-(function () {
+(async function () {
 	"use strict";
 
 	const root = document.querySelector("[data-quiz-page]");
-	if (!root || typeof NEXTGAME_GAMES === "undefined") return;
+	if (!root || typeof NextGameData === "undefined") return;
+
+	// База ігор: поки вона вантажиться, у заголовку видно «Підбираємо ігри…»
+	let NEXTGAME_GAMES;
+	try {
+		({ games: NEXTGAME_GAMES } = await NextGameData.load());
+	} catch (error) {
+		const title = root.querySelector("[data-quiz-title], [data-nm-fix]");
+		if (title) {
+			title.textContent = error.message;
+			title.setAttribute("role", "alert");
+		}
+		return;
+	}
+	const { gameCover } = NextGameData;
+	const refreshMotion = (scope) => window.NextGameMotion?.refresh(scope);
 
 	const PAGE = root.dataset.quizPage; // "results" або "no-match"
 	const STORAGE_KEY = "nextgame-quiz";
@@ -207,7 +222,7 @@
 		return subs.length ? `Також у ${subs.join(", ")}` : "Звичайна ціна в Steam";
 	};
 
-	// Магазини, де є гра: Steam — завжди, Epic і PlayStation Store — якщо гра там продається (js/games-data.js)
+	// Магазини, де є гра: Steam — завжди, Epic і PlayStation Store — якщо гра там продається (data/data.json)
 	const STORE_COLS = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3" }; // повні назви класів — для Tailwind
 	const storesOf = (game) =>
 		[
@@ -317,6 +332,7 @@
 		const cards = root.querySelector("[data-quiz-cards]");
 		cards.innerHTML = top.map((item) => card(item, "Match")).join("");
 		cards.setAttribute("data-reveal-group", ""); // картки з'являються по черзі
+		refreshMotion(cards);
 		return;
 	}
 
@@ -396,6 +412,7 @@
 		const nearest = best.near;
 		near.innerHTML = nearest.map((item) => card(item, "Близький збіг")).join("");
 		near.setAttribute("data-reveal-group", "");
+		refreshMotion(near);
 		const low = Math.min(...nearest.map((item) => item.match));
 		const high = Math.max(...nearest.map((item) => item.match));
 		root.querySelector("[data-nm-range]").textContent = `Match ${low === high ? low : `${low}–${high}`}% · без одного фільтра`;
