@@ -15,7 +15,7 @@
 | Каталог із 43 ігор | `catalog.html`, `js/catalog.js` | пошук без урахування регістру й діакритики, 9 груп фільтрів, сортування, сторінки по 12 |
 | Вікно «Детальніше» | `js/main.js` | трейлер YouTube, оцінки Steam / Epic / PlayStation Store, кнопки магазинів |
 | Калькулятор «Коли я пройду гру?» | `index.html`, `js/widget.js` | 5 параметрів → тривалість проходження й дата фіналу |
-| Форма зворотного зв'язку | `contact.html`, `js/contact.js` | RegEx для імені, email і телефону, маска `+380 (XX) XXX-XX-XX`, стани полів, модальне вікно |
+| Форма зворотного зв'язку | `contact.html`, `js/contact.js` | RegEx для імені, email і телефону, маска `+380 (XX) XXX-XX-XX`, стани полів; звернення приходять на пошту через Formspree (`fetch`) |
 | Світла й темна тема | `js/theme.js`, `js/main.js` | клас `.dark` на `<html>` (Tailwind `darkMode: "class"`, варіанти `dark:`), вибір зберігається в `localStorage` |
 | Бібліотеки | `js/plugins.js` | Swiper (слайдер), Fancybox (галерея), Typed.js (ефект друку), AOS (поява блоків), qrcode-generator (QR-код) |
 | Аналітика | `js/analytics.js` | Vercel Web Analytics, лише на `*.vercel.app` |
@@ -80,7 +80,7 @@ HTML5, Tailwind CSS 3 (Tailwind CLI), JavaScript (Vanilla JS), Swiper 11, Fancyb
 | 10 | Swiper, Fancybox, Typed.js, AOS; Vercel |
 | 11 | віджет «Коли я пройду гру?», QA-план |
 | 12 | аудит Lighthouse (81 → 100), GitHub Actions, CSP |
-| Самостійна | сторінка «Контакти» з формою і маскою телефону, `data.json` + `fetch`, тема через `dark:`, Vercel Analytics |
+| Самостійна | сторінка «Контакти» з формою, маскою телефону й надсиланням на пошту (Formspree), `data.json` + `fetch`, тема через `dark:`, Vercel Analytics |
 
 ## Автор
 
