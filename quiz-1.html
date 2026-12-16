@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="dark">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,14 +8,14 @@
 	<meta name="description" content="Квіз підбору гри: 6 коротких питань, близько 60 секунд, без реєстрації.">
 	<link rel="icon" href="assets/images/logo-icon.svg" type="image/svg+xml">
 	<!-- ЛР12 (SEO): канонічна адреса й картка для соцмереж і месенджерів -->
-	<link rel="canonical" href="https://nextgame-lab12.vercel.app/quiz-1.html">
+	<link rel="canonical" href="https://nextgame-selfwork.vercel.app/quiz-1.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="NextGame">
 	<meta property="og:locale" content="uk_UA">
 	<meta property="og:title" content="Підібрати гру: крок 1 із 6 — NextGame">
 	<meta property="og:description" content="Квіз підбору гри: 6 коротких питань, близько 60 секунд, без реєстрації.">
-	<meta property="og:url" content="https://nextgame-lab12.vercel.app/quiz-1.html">
-	<meta property="og:image" content="https://nextgame-lab12.vercel.app/assets/images/og-image.jpg">
+	<meta property="og:url" content="https://nextgame-selfwork.vercel.app/quiz-1.html">
+	<meta property="og:image" content="https://nextgame-selfwork.vercel.app/assets/images/og-image.jpg">
 	<meta name="twitter:card" content="summary_large_image">
 	<!-- ЛР12: шрифт Inter лежить на сайті (assets/fonts), preload — щоб браузер почав качати його одразу, не чекаючи CSS -->
 	<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,29 +48,34 @@
 					<ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-8">
 					<li>
 						<a href="index.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
-							<img src="assets/icons/icon-home.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Головна
+							<img src="assets/icons/icon-home.svg" alt="" width="18" height="18" class="size-[18px] shrink-0 lg:hidden xl:block">Головна
 						</a>
 					</li>
 					<li>
 						<a href="how-it-works.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
-							<img src="assets/icons/icon-how-it-works.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Як це працює
+							<img src="assets/icons/icon-how-it-works.svg" alt="" width="18" height="18" class="size-[18px] shrink-0 lg:hidden xl:block">Як це працює
 						</a>
 					</li>
 					<li>
 						<a href="catalog.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
-							<img src="assets/icons/icon-catalog.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Каталог
+							<img src="assets/icons/icon-catalog.svg" alt="" width="18" height="18" class="size-[18px] shrink-0 lg:hidden xl:block">Каталог
 						</a>
 					</li>
 					<li>
 						<a href="about.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
-							<img src="assets/icons/icon-about.svg" alt="" width="18" height="18" class="size-[18px] shrink-0">Про нас
+							<img src="assets/icons/icon-about.svg" alt="" width="18" height="18" class="size-[18px] shrink-0 lg:hidden xl:block">Про нас
+						</a>
+					</li>
+					<li>
+						<a href="contact.html" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:px-0 lg:hover:bg-transparent">
+							<img src="assets/icons/icon-contact.svg" alt="" width="18" height="18" class="size-[18px] shrink-0 lg:hidden xl:block">Контакти
 						</a>
 					</li>
 					<li>
 						<!-- Перемикач теми: темна (основна) ↔ світла; логіка в js/main.js, вибір зберігається в localStorage -->
 						<button type="button" data-theme-toggle title="Світла тема" class="flex min-h-11 w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[15px] leading-[18px] text-muted transition-colors duration-200 hover:bg-raised hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright lg:size-11 lg:justify-center lg:px-0">
-							<svg class="theme-toggle__sun size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-							<svg class="theme-toggle__moon size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+							<svg class="hidden size-[18px] shrink-0 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+							<svg class="block size-[18px] shrink-0 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 							<span data-theme-label class="lg:sr-only">Світла тема</span>
 						</button>
 					</li>
@@ -155,6 +160,7 @@
 				<nav aria-labelledby="footer-docs" class="flex flex-col gap-4">
 					<h2 id="footer-docs" class="text-base font-semibold leading-[19px] text-ink">Документи &amp; Контакти</h2>
 					<ul class="flex flex-col text-sm leading-[21px] md:gap-3">
+						<li><a href="contact.html" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Зворотний зв'язок</a></li>
 						<li><a href="#" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Privacy Policy</a></li>
 						<li><a href="#" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Terms of Service</a></li>
 						<li><a href="#" class="inline-flex min-h-11 items-center rounded-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright md:min-h-0">Для рекламодавців</a></li>
@@ -168,5 +174,7 @@
 	</footer>
 
 	<script src="js/main.js"></script>
+	<!-- Самостійна: Vercel Web Analytics (лише на опублікованому сайті) -->
+	<script src="js/analytics.js" defer></script>
 </body>
 </html>
