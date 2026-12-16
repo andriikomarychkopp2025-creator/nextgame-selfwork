@@ -8,6 +8,8 @@
 const themeColor = (name) => `rgb(var(--ng-${name}) / <alpha-value>)`;
 
 const nextGameConfig = {
+	// Самостійна: темна тема — клас .dark на <html> (js/theme.js, перемикач у шапці) → варіанти dark: у класах
+	darkMode: "class",
 	// Де шукати класи: усі сторінки і скрипти, що вставляють розмітку (catalog.js, quiz.js, widget.js, scripts/build-catalog.js)
 	content: ["./*.html", "./js/**/*.js", "./scripts/**/*.js"],
 	theme: {

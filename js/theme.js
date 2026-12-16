@@ -4,7 +4,7 @@
 (function () {
 	try {
 		if (localStorage.getItem("nextgame-theme") === "light") {
-			document.documentElement.dataset.theme = "light";
+			document.documentElement.classList.remove("dark");
 		}
 	} catch (e) {
 		// сховище недоступне — лишаємо темну тему

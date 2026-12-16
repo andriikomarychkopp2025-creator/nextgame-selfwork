@@ -28,8 +28,9 @@
 
 /* ===== Теми: кольори як RGB-трійки =====
    Tailwind читає їх через tailwind.config.js (rgb(var(--ng-…) / alpha)).
-   Темна тема — основна; світла вмикається атрибутом data-theme="light" на <html>
-   (його ставить js/theme.js / перемикач у шапці). */
+   Самостійна: тема керується класом .dark на <html> — це стратегія darkMode: "class" у Tailwind,
+   тож у розмітці працюють варіанти dark: (іконки перемикача, неонові тіні кнопок).
+   Темна тема — основна: class="dark" стоїть у HTML одразу, js/theme.js знімає його, якщо збережено світлу. */
 
 :root {
 	color-scheme: dark;
@@ -54,7 +55,7 @@
 }
 
 /* Світла тема: контраст тексту ≥ 4,5:1, рамок і фокусу ≥ 3:1 на білому фоні */
-:root[data-theme="light"] {
+:root:not(.dark) {
 	color-scheme: light;
 	--ng-page: 241 241 247;       /* #F1F1F7 */
 	--ng-chrome: 255 255 255;     /* #FFFFFF */
@@ -321,20 +322,6 @@
 /* Fancybox: акцентний колір кнопок і рамки мініатюри */
 .fancybox__container {
 	--fancybox-accent-color: rgb(var(--ng-brand));
-}
-
-/* ===== Перемикач теми в шапці =====
-   У темній темі показуємо сонце (перейти на світлу), у світлій — місяць. */
-.theme-toggle__moon {
-	display: none;
-}
-
-:root[data-theme="light"] .theme-toggle__sun {
-	display: none;
-}
-
-:root[data-theme="light"] .theme-toggle__moon {
-	display: block;
 }
 
 /* ===== Анімація геймпада в hero =====
