@@ -36,19 +36,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Отримати код
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Встановити Node.js 20
-        uses: actions/setup-node@v4
+      - name: Встановити Node.js 22
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Встановити залежності
         run: npm ci
 
+      # Скрипт названо build:site, а не build: на скрипт «build» Vercel реагує сам і шукає папку public
       - name: Зібрати каталог і Tailwind CSS
-        run: npm run build
+        run: npm run build:site
 
       # Якщо хтось змінив js/games-data.js чи класи в HTML, але не перезібрав каталог або CSS, деплой зупиниться тут
       - name: Перевірити, що catalog.html і css/tailwind.css актуальні
@@ -70,7 +71,7 @@ jobs:
       url: ${{ env.SITE_URL }}
     steps:
       - name: Отримати код
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Встановити Vercel CLI
         run: npm install --global vercel@latest
@@ -93,7 +94,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Отримати код
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Аудит Lighthouse (мобільний)
         uses: treosh/lighthouse-ci-action@v12

@@ -4,7 +4,7 @@
   "private": true,
   "description": "NextGame — лендинг підбору відеоігор (ЛР №7–12)",
   "scripts": {
-    "build": "npm run build:catalog && npm run build:css",
+    "build:site": "npm run build:catalog && npm run build:css",
     "build:catalog": "node scripts/build-catalog.js",
     "build:css": "tailwindcss -c tailwind.config.js -i css/tailwind.input.css -o css/tailwind.css --minify",
     "watch:css": "tailwindcss -c tailwind.config.js -i css/tailwind.input.css -o css/tailwind.css --watch"
