@@ -3,83 +3,9 @@
    між групами — «І» (PC і RPG). Фільтри застосовуються одразу при зміні. */
 
 // ===== Дані ігор =====
-// Ключ — Steam App ID (data-game на картці). Платформи, режими й тривалість — як на картках;
-// мова — за списком мов у Steam; передплати — станом на грудень 2026 (каталоги Game Pass
-// і PS Plus часто змінюються). Підсумок відгуків Steam береться з js/ratings.js.
-const CATALOG_GAMES = {
-	2322010: {
-		title: "God of War Ragnarök",
-		aliases: "god of war ragnarok gow бог війни",
-		platform: ["pc", "playstation"],
-		genre: ["action", "adventure"],
-		mode: ["solo"],
-		hours: 26,
-		crossplay: false,
-		sub: ["psplus"],
-		price: 1699,
-		lang: [],
-	},
-	1262560: {
-		title: "Need for Speed: Most Wanted",
-		aliases: "need for speed most wanted nfs mw",
-		platform: ["pc", "playstation", "xbox"],
-		genre: ["racing"],
-		mode: ["solo", "online"],
-		hours: 20,
-		crossplay: false,
-		sub: ["eaplay"],
-		price: 699,
-		lang: [],
-	},
-	3240220: {
-		title: "Grand Theft Auto V",
-		aliases: "grand theft auto v gta 5 gta v гта",
-		platform: ["pc", "playstation", "xbox"],
-		genre: ["action", "adventure"],
-		mode: ["solo", "online"],
-		hours: 31,
-		crossplay: false,
-		sub: [],
-		price: 1349,
-		lang: [],
-	},
-	2050650: {
-		title: "Resident Evil 4",
-		aliases: "resident evil 4 re4 re 4 резидент",
-		platform: ["pc", "playstation", "xbox"],
-		genre: ["action", "horror"],
-		mode: ["solo"],
-		hours: 16,
-		crossplay: false,
-		sub: [],
-		price: 1200,
-		lang: [],
-	},
-	3008130: {
-		title: "Dying Light: The Beast",
-		aliases: "dying light the beast dl даїнг лайт",
-		platform: ["pc", "playstation", "xbox"],
-		genre: ["action", "horror"],
-		mode: ["solo", "coop"],
-		hours: 19,
-		crossplay: false,
-		sub: [],
-		price: 1599,
-		lang: [],
-	},
-	292030: {
-		title: "The Witcher 3: Wild Hunt",
-		aliases: "the witcher 3 wild hunt відьмак дикий гін ведьмак witcher",
-		platform: ["pc", "playstation", "xbox", "switch"],
-		genre: ["rpg", "adventure"],
-		mode: ["solo"],
-		hours: 52,
-		crossplay: false,
-		sub: ["gamepass", "psplus"],
-		price: 1349,
-		lang: ["ua-subs"],
-	},
-};
+// Спільна база js/games-data.js (NEXTGAME_GAME_BY_ID): ключ — Steam App ID (data-game на картці).
+// Самі картки в catalog.html генерує scripts/build-catalog.js з тієї ж бази.
+const CATALOG_PAGE_SIZE = 12; // ігор на сторінці (те саме число в scripts/build-catalog.js)
 
 // Підсумок Steam → значення фільтра «Відгуки в Steam»
 const STEAM_LEVEL = {
@@ -89,11 +15,12 @@ const STEAM_LEVEL = {
 	"Схвальні": "positive",
 };
 
-// Тривалість у годинах → значення фільтра «Час проходження»
+// Тривалість у годинах → значення фільтра «Час проходження» (межі як у кроці 3 квізу)
 const lengthGroup = (hours) => {
-	if (hours < 5) return "short";
-	if (hours < 15) return "medium";
-	if (hours <= 40) return "long";
+	if (!hours) return "endless"; // онлайн-матчі, пісочниці — без фіналу
+	if (hours <= 10) return "short";
+	if (hours <= 30) return "medium";
+	if (hours <= 75) return "long";
 	return "epic";
 };
 
@@ -129,11 +56,12 @@ document.addEventListener("DOMContentLoaded", () => {
 		"Найдовші": "hours-desc",
 	};
 
-	const gameOf = (card) => CATALOG_GAMES[card.dataset.game];
-	const steamLevel = (card) => {
-		const label = typeof GAME_RATINGS !== "undefined" ? GAME_RATINGS[card.dataset.game]?.steam?.label : null;
-		return STEAM_LEVEL[label] || null;
-	};
+	const gameOf = (card) => NEXTGAME_GAME_BY_ID[card.dataset.game];
+	const steamLevel = (card) => STEAM_LEVEL[gameOf(card)?.ratings?.steam?.label] || null;
+	const pagesBox = document.getElementById("catalog-pages");
+	const prevButton = document.getElementById("catalog-prev");
+	const nextButton = document.getElementById("catalog-next");
+	let page = 1;
 
 	// Зчитуємо стан форми: { platform: ["pc"], genre: [...], ... }
 	const readFilters = () => {
@@ -163,9 +91,9 @@ document.addEventListener("DOMContentLoaded", () => {
 			const haystack = normalize(`${game.title} ${game.aliases}`);
 			if (!state.query.split(" ").every((word) => haystack.includes(word))) return false;
 		}
-		if (!anyOf(state.platform, game.platform)) return false;
+		if (!anyOf(state.platform, game.platforms)) return false;
 		if (!anyOf(state.genre, game.genre)) return false;
-		if (!anyOf(state.mode, game.mode)) return false;
+		if (!anyOf(state.mode, game.play)) return false;
 		if (!anyOf(state.length, [lengthGroup(game.hours)])) return false;
 		if (state.crossplay && !game.crossplay) return false;
 		if (!anyOf(state.sub, game.sub)) return false;
@@ -182,8 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		const by = {
 			"price-asc": (a, b) => gameOf(a).price - gameOf(b).price,
 			"price-desc": (a, b) => gameOf(b).price - gameOf(a).price,
-			"hours-asc": (a, b) => gameOf(a).hours - gameOf(b).hours,
-			"hours-desc": (a, b) => gameOf(b).hours - gameOf(a).hours,
+			// ігри без фіналу — наприкінці «Найкоротших» і на початку «Найдовших»
+			"hours-asc": (a, b) => (gameOf(a).hours || Infinity) - (gameOf(b).hours || Infinity),
+			"hours-desc": (a, b) => (gameOf(b).hours || Infinity) - (gameOf(a).hours || Infinity),
 		}[sortMode];
 		const ordered = [...originalOrder];
 		return by ? ordered.sort(by) : ordered; // sort стабільний: при рівних цінах лишається початковий порядок
@@ -248,40 +177,76 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 	};
 
-	const update = () => {
+	// Кнопки сторінок «1 2 3 4»
+	const renderPages = (pageCount) => {
+		pagesBox.replaceChildren();
+		for (let number = 1; number <= pageCount; number += 1) {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.textContent = number;
+			button.setAttribute("aria-label", `Сторінка ${number}`);
+			if (number === page) button.setAttribute("aria-current", "page");
+			button.className = "inline-flex size-11 items-center justify-center border border-line text-sm leading-[17px] text-muted transition-colors duration-200 hover:text-ink aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent-bright";
+			button.addEventListener("click", () => goToPage(number));
+			pagesBox.append(button);
+		}
+		prevButton.disabled = page <= 1;
+		nextButton.disabled = page >= pageCount;
+	};
+
+	const update = ({ keepPage = false } = {}) => {
+		if (!keepPage) page = 1; // нові фільтри — знову з першої сторінки
 		const state = readFilters();
-		let visible = 0;
+		const found = [];
 		sortCards().forEach((card) => {
-			const show = matches(card, state);
-			card.hidden = !show;
-			card.classList.toggle("hidden", !show);
-			if (show) visible += 1;
+			if (matches(card, state)) found.push(card);
 			grid.append(card); // переставляємо в DOM у порядку сортування
 		});
 
 		const total = cards.length;
+		const visible = found.length;
+		const pageCount = Math.max(1, Math.ceil(visible / CATALOG_PAGE_SIZE));
+		page = Math.min(page, pageCount);
+		const first = (page - 1) * CATALOG_PAGE_SIZE;
+		const onPage = new Set(found.slice(first, first + CATALOG_PAGE_SIZE));
+		cards.forEach((card) => {
+			const show = onPage.has(card);
+			card.hidden = !show;
+			card.classList.toggle("hidden", !show);
+		});
+
 		countHeading.textContent = `Знайдено ${visible}`;
 		statusText.textContent = `Знайдено ${visible} ${plural(visible, ["гру", "гри", "ігор"])}`;
-		shownText.textContent = visible ? `Показано 1–${visible} з ${total}` : `Показано 0 з ${total}`;
+		shownText.textContent = visible ? `Показано ${first + 1}–${first + onPage.size} з ${visible}` : `Показано 0 з ${total}`;
 		emptyBox.classList.toggle("hidden", visible > 0);
 		emptyBox.classList.toggle("flex", visible === 0);
 		grid.classList.toggle("hidden", visible === 0);
+		renderPages(visible ? pageCount : 0);
 		renderChips(state);
 	};
 
+	const goToPage = (number) => {
+		page = number;
+		update({ keepPage: true });
+		results.focus({ preventScroll: true }); // скрінрідер і клавіатура — на початок списку
+		results.scrollIntoView({ behavior: "smooth", block: "start" });
+	};
+	prevButton.addEventListener("click", () => goToPage(page - 1));
+	nextButton.addEventListener("click", () => goToPage(page + 1));
+
 	// Події: зміна фільтрів, введення в пошук, кнопки форм
-	filters.addEventListener("change", update);
+	filters.addEventListener("change", () => update());
 	filters.addEventListener("input", (event) => {
 		if (event.target.name === "priceMin" || event.target.name === "priceMax") update();
 	});
-	filters.addEventListener("reset", () => setTimeout(update)); // після того, як браузер очистить поля
+	filters.addEventListener("reset", () => setTimeout(() => update())); // після того, як браузер очистить поля
 	filters.addEventListener("submit", (event) => {
 		event.preventDefault();
 		update();
 		results.focus(); // «Застосувати фільтри» переводить до результатів (зручно на телефоні)
 		results.scrollIntoView({ behavior: "smooth", block: "start" });
 	});
-	searchInput.addEventListener("input", update);
+	searchInput.addEventListener("input", () => update());
 	searchForm.addEventListener("submit", (event) => {
 		event.preventDefault();
 		update();
@@ -301,4 +266,17 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	update();
+
+	// Посилання «Детальніше про гру» зі сторінки результатів квізу: catalog.html#game-<id>
+	// відкриває сторінку з цією грою і саме вікно «Детальніше» (його логіка — у js/main.js)
+	const target = location.hash.match(/^#game-(\d+)$/);
+	if (target && NEXTGAME_GAME_BY_ID[target[1]]) {
+		const card = document.getElementById(`game-${target[1]}`);
+		const index = sortCards().filter((item) => matches(item, readFilters())).indexOf(card);
+		if (index >= 0) {
+			page = Math.floor(index / CATALOG_PAGE_SIZE) + 1;
+			update({ keepPage: true });
+		}
+		card?.querySelector("[data-game-dialog]")?.click();
+	}
 });
